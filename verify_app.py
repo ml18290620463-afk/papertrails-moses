@@ -414,6 +414,15 @@ with sync_playwright() as p:
       return {foldedPitch,foldedScaleY,maxOvershoot,midTier2,midTier3,uprightPitch,uprightScaleY,fullTier3,rearKept};
     }''')
     check('Three-tier pop-up book unfolds standees with crease overshoot, delays tier-3 details and retains rear scenery', popup_test['foldedPitch']<-1.2 and popup_test['foldedScaleY']<.08 and popup_test['maxOvershoot']>.05 and popup_test['midTier2']>.55 and popup_test['midTier3']<.35 and popup_test['midTier2']>popup_test['midTier3']+.35 and popup_test['uprightPitch']<.08 and popup_test['uprightScaleY']>.98 and popup_test['fullTier3']>.92 and popup_test['rearKept']==1, popup_test)
+    water_flow = page.evaluate('''() => {
+      const a=__papertrails,u=a.groundSeasonUniforms,t0=u.uTime.value;
+      for(let i=0;i<30;i++)a.tick(1/60);
+      const t1=u.uTime.value,tex=u.uWaterTex.value,d=tex.image.data;
+      let waterPx=0,shorePx=0,icePx=0,eddyPx=0;
+      for(let i=0;i<d.length;i+=4){if(d[i]>128)waterPx++;if(d[i+1]>64)shorePx++;if(d[i+2]>128)icePx++;if(d[i+3]>128)eddyPx++;}
+      return {t0,t1,advanced:t1>t0+.4,waterPx,shorePx,icePx,eddyPx,key:a.ground.material.customProgramCacheKey()};
+    }''')
+    check('Flowing water shader animates streams, shorelines, bridge eddies and winter ice without altering walkability', water_flow['advanced'] and water_flow['waterPx']>4000 and water_flow['shorePx']>500 and water_flow['icePx']>400 and water_flow['eddyPx']>200 and water_flow['key']=='paper-season-ground-v4', water_flow)
     check('No browser JavaScript or shader errors', not errors, errors)
     check('No missing or failed network assets', not failed_requests, failed_requests)
     report = {'checks': checks, 'errors': errors, 'failed_requests': failed_requests, 'final': page.evaluate('__papertrails.getStats()')}

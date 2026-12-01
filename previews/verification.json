@@ -191,12 +191,12 @@
         "standard": true,
         "shadows": true,
         "textures": [
-          "b79cc839-b5d9-4c76-a2e2-bb7acea0806a",
-          "f41abfab-007e-4984-99b4-ff821dfbde91",
-          "9be4a2cc-cafb-4e8f-b4cf-7007309919ce",
-          "880d1b35-af2d-46b1-ac21-7622d04b8048",
-          "b9434022-f16a-4fe4-aaed-4ffce12d461f",
-          "653cf9f4-0c95-4029-bbe1-2a9aa9d6524c"
+          "02624f39-bd47-4b90-b7b6-d4fa5787f616",
+          "d1f9a78b-d15e-4e47-888b-e6364be8cf49",
+          "4e4ee9ca-b68e-4887-b81f-01bd2ade888c",
+          "04729f93-aed9-431c-ad36-8df1770d8911",
+          "fc990d17-2af9-489b-a6c8-e2582d4857d4",
+          "97d79b89-bd87-4cf2-9f12-b9389057e5eb"
         ],
         "uniqueTextures": 6
       }
@@ -3462,6 +3462,20 @@
       }
     },
     {
+      "name": "Flowing water shader animates streams, shorelines, bridge eddies and winter ice without altering walkability",
+      "passed": true,
+      "detail": {
+        "t0": 365.749999999996,
+        "t1": 366.24999999999557,
+        "advanced": true,
+        "waterPx": 11360,
+        "shorePx": 5111,
+        "icePx": 9085,
+        "eddyPx": 1926,
+        "key": "paper-season-ground-v4"
+      }
+    },
+    {
       "name": "No browser JavaScript or shader errors",
       "passed": true,
       "detail": []
@@ -3475,7 +3489,7 @@
   "errors": [],
   "failed_requests": [],
   "final": {
-    "fps": 3.750093752343841,
+    "fps": 6.5622949282837775,
     "sceneDrawCalls": 72,
     "postDrawCalls": 174,
     "triangles": 681400,

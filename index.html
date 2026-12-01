@@ -167,15 +167,80 @@ const gp=groundGeometry.attributes.position,gn=groundGeometry.attributes.normal,
 for(let i=0;i<gp.count;i++){const gx=gp.getX(i),gz=gp.getZ(i);gp.setY(i,getTerrainHeight(gx,gz));}
 for(let i=0;i<gp.count;i++){const gx=gp.getX(i),gz=gp.getZ(i);nVec.set(getTerrainHeight(gx-nEps,gz)-getTerrainHeight(gx+nEps,gz),2*nEps,getTerrainHeight(gx,gz-nEps)-getTerrainHeight(gx,gz+nEps)).normalize();gn.setXYZ(i,nVec.x,nVec.y,nVec.z);}
 gn.needsUpdate=true;
-const groundSeasonUniforms={uSeasonSpring:{value:0},uSeasonSummer:{value:0},uSeasonAutumn:{value:1},uSeasonWinter:{value:0},uSeasonMelt:{value:0}},groundMaterial=new THREE.MeshStandardMaterial({map:textures.ground_dual,roughness:1,metalness:0});
-groundMaterial.onBeforeCompile=shader=>{Object.assign(shader.uniforms,groundSeasonUniforms);shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPaperWorld;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvPaperWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPaperWorld;uniform float uSeasonSpring,uSeasonSummer,uSeasonAutumn,uSeasonWinter,uSeasonMelt;').replace('#include <map_fragment>',`#include <map_fragment>
- diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,0.96,0.78),uSeasonAutumn*0.14);
- diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.88,1.10,0.82),uSeasonSpring*0.14);
- diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.86,1.10,0.80),uSeasonSummer*0.14);
- diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(0.93,0.97,0.99),0.45),uSeasonWinter*0.22);
- float meltPatch=smoothstep(-0.28,0.32,sin(vMapUv.x*51.0+sin(vMapUv.y*37.0))*cos(vMapUv.y*43.0-vMapUv.x*19.0));
- diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.75,0.81,0.70),meltPatch*uSeasonMelt*0.28);
- `).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.46,uSeasonMelt*0.55);');};groundMaterial.customProgramCacheKey=()=> 'paper-season-ground-v4';
+const waterBytes=new Uint8Array(512*512*4),waterTemp=new Float32Array(512*512*3);
+for(let iz=0;iz<512;iz++)for(let ix=0;ix<512;ix++){
+ const wx=(ix/512-.5)*WORLD,wz=(iz/512-.5)*WORLD,idx=iz*512+ix;
+ waterTemp[idx*3]=isLake(wx,wz)?1:0;
+ waterTemp[idx*3+1]=isIcePond(wx,wz)?1:0;
+ const eddy=bridges.some(b=>Math.hypot(wx-b.x,wz-b.z)<b.r*1.65)||Math.hypot(wx-11.0*S,wz-32.5*S)<4.2;
+ waterTemp[idx*3+2]=eddy&&!onBridge(wx,wz)?1:0;
+}
+for(let iz=0;iz<512;iz++)for(let ix=0;ix<512;ix++){
+ let wSum=0,wEdge=0,iSum=0,eSum=0,cnt=0;
+ for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){
+  const nx=(ix+dx+512)%512,nz=(iz+dz+512)%512,k=(nz*512+nx)*3;
+  wSum+=waterTemp[k];iSum+=waterTemp[k+1];eSum+=waterTemp[k+2];cnt++;
+  if(Math.abs(dx)<=1&&Math.abs(dz)<=1)wEdge+=waterTemp[k];
+ }
+ const wAvg=wSum/cnt,shore=clamp(1-Math.abs(wAvg-.5)*2.4,0,1)*(wAvg>.04?1:0),o=(iz*512+ix)*4;
+ waterBytes[o]=Math.round(wAvg*255);
+ waterBytes[o+1]=Math.round(Math.max(shore,wEdge>0&&wEdge<9?.85:0)*255);
+ waterBytes[o+2]=Math.round((iSum/cnt)*255);
+ waterBytes[o+3]=Math.round((eSum/cnt)*255);
+}
+const waterDataTex=new THREE.DataTexture(waterBytes,512,512,THREE.RGBAFormat);
+waterDataTex.flipY=true;waterDataTex.wrapS=waterDataTex.wrapT=THREE.RepeatWrapping;waterDataTex.magFilter=waterDataTex.minFilter=THREE.LinearFilter;waterDataTex.needsUpdate=true;
+const groundSeasonUniforms={uSeasonSpring:{value:0},uSeasonSummer:{value:0},uSeasonAutumn:{value:1},uSeasonWinter:{value:0},uSeasonMelt:{value:0},uTime:{value:0},uNight:{value:0},uHeroPos:{value:new THREE.Vector3()},uWaterTex:{value:waterDataTex}},groundMaterial=new THREE.MeshStandardMaterial({map:textures.ground_dual,roughness:1,metalness:0});
+groundMaterial.onBeforeCompile=shader=>{
+ Object.assign(shader.uniforms,groundSeasonUniforms);
+ shader.vertexShader=shader.vertexShader
+  .replace('#include <common>','#include <common>\nuniform sampler2D uWaterTex;\nuniform float uTime,uSeasonWinter;\nuniform vec3 uHeroPos;\nvarying vec3 vPaperWorld;\nvarying vec4 vWaterData;')
+  .replace('#include <begin_vertex>',`#include <begin_vertex>
+   vWaterData=texture2D(uWaterTex,uv);
+   vec3 wPosEst=(modelMatrix*vec4(transformed,1.0)).xyz;
+   float vPopWater=1.0-smoothstep(26.0,35.0,length(wPosEst.xz-uHeroPos.xz));
+   float vWaveAmp=mix(0.018,0.005,uSeasonWinter)*(0.35+0.65*vPopWater);
+   transformed.y+=sin(wPosEst.x*1.65+wPosEst.z*1.35+uTime*1.55)*cos(wPosEst.z*1.85-uTime*1.15)*vWaveAmp*vWaterData.r;`)
+  .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvPaperWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
+ shader.fragmentShader=shader.fragmentShader
+  .replace('#include <common>','#include <common>\nvarying vec3 vPaperWorld;\nvarying vec4 vWaterData;\nuniform sampler2D uWaterTex;\nuniform float uSeasonSpring,uSeasonSummer,uSeasonAutumn,uSeasonWinter,uSeasonMelt,uTime,uNight;\nuniform vec3 uHeroPos;')
+  .replace('#include <map_fragment>',`#include <map_fragment>
+   vec4 wData=texture2D(uWaterTex,vMapUv);
+   float waterMask=wData.r,shoreMask=wData.g,iceMask=wData.b,bridgeEddy=wData.a;
+   float popWater=1.0-smoothstep(26.0,35.0,length(vPaperWorld.xz-uHeroPos.xz));
+   if(waterMask>0.01){
+    float flowSpeed=mix(0.026,0.011,uSeasonWinter)*(0.35+0.65*popWater);
+    float p0=fract(uTime*flowSpeed),p1=fract(uTime*flowSpeed+0.5);
+    float blendW=abs(p0*2.0-1.0);
+    vec2 flowDir=normalize(vec2(-0.72,-0.68)+vec2(0.18*sin(vMapUv.y*18.0),0.14*cos(vMapUv.x*18.0)));
+    vec3 flowA=texture2D(map,vMapUv-flowDir*p0*0.011).rgb;
+    vec3 flowB=texture2D(map,vMapUv-flowDir*p1*0.011).rgb;
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(flowA,flowB,blendW),waterMask*0.86);
+    float along=dot(vPaperWorld.xz,vec2(-0.72,0.69));
+    float across=dot(vPaperWorld.xz,vec2(0.69,0.72));
+    float crestA=sin(along*2.7-uTime*1.85+sin(across*1.35)*1.45);
+    float crestB=sin(along*4.4-uTime*2.35-cos(across*2.1)*1.15);
+    float ripple=smoothstep(0.56,0.96,crestA*0.6+crestB*0.4)*waterMask*(0.35+0.65*popWater);
+    float eddyRing=smoothstep(0.62,0.96,sin(along*5.2-uTime*2.8+sin(across*3.4)*1.8))*bridgeEddy*waterMask*(0.45+0.55*popWater);
+    float bankFoam=smoothstep(0.35,0.92,sin(along*3.6-uTime*1.6+across*1.9))*shoreMask*(0.35+0.65*popWater);
+    vec3 seasonWaterTint=vec3(0.88,0.99,0.97)*uSeasonSpring+vec3(0.92,1.02,1.04)*uSeasonSummer+vec3(1.04,0.96,0.85)*uSeasonAutumn+vec3(0.84,0.91,0.98)*uSeasonWinter;
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*seasonWaterTint,waterMask*0.42);
+    vec3 glintCol=mix(vec3(0.95,0.98,0.97),vec3(0.76,0.86,0.98),uNight);
+    diffuseColor.rgb=mix(diffuseColor.rgb,glintCol,(ripple*0.24+eddyRing*0.28+bankFoam*0.22)*(1.0-uSeasonWinter*0.45));
+   }
+   if(iceMask>0.02){
+    float iceSheen=smoothstep(0.72,0.98,sin(vPaperWorld.x*1.6+vPaperWorld.z*1.4+uTime*0.35)*cos(vPaperWorld.z*2.1-uTime*0.22));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.92,0.97,1.0),iceMask*iceSheen*0.22*uSeasonWinter);
+   }
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,0.96,0.78),uSeasonAutumn*0.14);
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.88,1.10,0.82),uSeasonSpring*0.14);
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.86,1.10,0.80),uSeasonSummer*0.14);
+   diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(0.93,0.97,0.99),0.45),uSeasonWinter*0.22);
+   float meltPatch=smoothstep(-0.28,0.32,sin(vMapUv.x*51.0+sin(vMapUv.y*37.0))*cos(vMapUv.y*43.0-vMapUv.x*19.0));
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.75,0.81,0.70),meltPatch*uSeasonMelt*0.28);
+  `)
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.46,uSeasonMelt*0.55);\nroughnessFactor=mix(roughnessFactor,0.24,vWaterData.r*(1.0-uSeasonWinter*0.45));\nroughnessFactor=mix(roughnessFactor,0.32,vWaterData.b*uSeasonWinter);');
+};groundMaterial.customProgramCacheKey=()=> 'paper-season-ground-v4';
 const autumnTextures={};
 function autumnTreeTexture(source,target){const c=document.createElement('canvas');c.width=source.image.width;c.height=source.image.height;const ctx=c.getContext('2d');ctx.drawImage(source.image,0,0);const img=ctx.getImageData(0,0,c.width,c.height),d=img.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const green=d[i+1]-Math.max(d[i],d[i+2]);if(green>7&&d[i+1]>42){const a=clamp((green-7)/68,0,.88),lum=.68+.32*(d[i+1]/255);d[i]=lerp(d[i],target[0]*lum,a);d[i+1]=lerp(d[i+1],target[1]*lum,a);d[i+2]=lerp(d[i+2],target[2]*lum,a);}}ctx.putImageData(img,0,0);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tex;}
 autumnTextures.summer_props_10_gold=autumnTreeTexture(textures.summer_props_10,[222,174,72]);autumnTextures.summer_props_10_red=autumnTreeTexture(textures.summer_props_10,[166,62,43]);
@@ -1088,7 +1153,7 @@ function tick(dt){
  updateTreeSeasons(dt,seasonWeights);updateSeasonalCutouts(seasonWeights);updateSeasonalProps(dt,seasonWeights,popSnap);
  for(const v of extraVignettes){const p=clamp(seasonWeights[v.season]*1.3,0,1);v.group.visible=p>.025;if(v.group.visible){const d=Math.hypot(wrapDelta(hero.position.x-v.group.userData.localX),wrapDelta(hero.position.z-v.group.userData.localZ)),u=stepPopupCard(v,d,dt,popSnap,.64);v.group.rotation.x=popupHingeAngle(u)*.82;v.group.scale.set(p,p*lerp(.04,1,Math.min(1,u*2.1)),p);}}
  const {spring,summer,autumn,winter}=seasonWeights;syncSeasonState(seasonWeights);
- state.night=lerp(state.night,state.nightTarget,1-Math.exp(-dt*.9));const k=state.night;updateSeasonAtmosphere(seasonWeights,k);glows.forEach(m=>m.emissiveIntensity=k*2.1);lamps.forEach(l=>{l.intensity=k*12;l.visible=!l.userData.seasonFamily||seasonWeights[l.userData.seasonFamily]>.02;});
+ state.night=lerp(state.night,state.nightTarget,1-Math.exp(-dt*.9));const k=state.night;updateSeasonAtmosphere(seasonWeights,k);groundSeasonUniforms.uTime.value=t;groundSeasonUniforms.uNight.value=k;groundSeasonUniforms.uHeroPos.value.copy(hero.position);glows.forEach(m=>m.emissiveIntensity=k*2.1);lamps.forEach(l=>{l.intensity=k*12;l.visible=!l.userData.seasonFamily||seasonWeights[l.userData.seasonFamily]>.02;});
  const hx=wrap(hero.position.x),hz=wrap(hero.position.z);
  if(state.sleigh.phase==='waiting'&&seasonWeights.winter>.45&&hx>3*S&&hz<-2*S&&roadDistance(hx,hz)<7*S){state.sleigh.phase='running';state.sleigh.triggers++;sleigh.visible=true;toast('听，雪路上有一辆红雪橇经过。');}
  if(state.sleigh.phase==='running'){state.sleigh.progress=Math.min(1,state.sleigh.progress+dt/24);const p=pathCurve.getPointAt(state.sleigh.progress);sleigh.userData.localX=p.x;sleigh.userData.localZ=p.z;placeWrapped(sleigh,p.x,p.z);sleigh.position.y=heightAt(p.x,p.z);sleigh.rotation.z=Math.sin(t*7)*.012;if(state.sleigh.progress>=1){state.sleigh.phase='done';sleigh.rotation.z=0;toast('雪橇已抵达。山谷又安静下来了。');}}
