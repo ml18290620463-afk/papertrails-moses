@@ -1,0 +1,328 @@
+{
+  "created": "20261129T225146-074844+0800",
+  "original_sha256": {
+    "assets/summer_props_01.png": "73069b064e4e0db6609f21820cadea5b4930c635793227e7e7ffb3793c316186",
+    "assets/summer_props_02.png": "5da7514fd1daad457c21a3b7ae3beff16a0850135eb47121de2d8cf5e6acc6ee",
+    "assets/summer_props_03.png": "921d35d8caf8a46cc791f50aaad26eff05603548b5f099e16214349d1e9d340d",
+    "assets/summer_props_04.png": "45423de131278284b3a0d46c1ab7d6a56b9eaa8b3a3f36bfb5f8605feeb57f79",
+    "assets/summer_props_05.png": "58b0df91bbdc6a8b9f09935e82761917eef6d50b994d3dfc5e89e1f7f0616dd6",
+    "assets/winter_props_01.png": "112bda4b5c252a91dd4ddb83f025030a7cdfce7617554662a1fea83ddad1a4f2",
+    "assets/winter_props_02.png": "4a119f67108e3f0c6e3637e33eb5d87a5ba9d0b0ea3ea0feb6de5210541ede59",
+    "assets/winter_props_03.png": "d73ef267eb62dbc85b8ec7b557c9de376700ae637d596c10f3347f95d41c18d1",
+    "assets/winter_props_04.png": "3e87432b130648732767cf92046146992ef2b4f542565d301ee779fbefc7a00b",
+    "assets/winter_props_05.png": "82b6d773160bbfbf1685f4f2109aeeb9931fb37f44a755cc0fa975b852110528",
+    "assets/winter_buildings_03.png": "e7f9b66363619bd903d9eb5cfaf5cfd33975f92b83f766c3fe6646b7dffc7d3e",
+    "assets_contact_sheet.png": "3676832a4c8bc00f41796db1db485c5084220ac916bbc65eb4b248b5bfdc6baf"
+  },
+  "source_sha256": {
+    "winter_buildings.png": "2757ccde90f46b0bf7f94aaca8c19f189dd8dd2844b421dd2f9f21c8dc440473",
+    "summer_props.png": "6e3a2d03eb0b9f61f8aa79fb35f1fb069c0deb64b60373ffee92d54eb252d8ab",
+    "winter_props.png": "a8ad0b71bec26f0e957c4fa17b4ab21ed2b1e7fb27a37a3edeb0443c21aa4fd7"
+  },
+  "protected_sha256": {
+    "assets/winter_buildings_01_glow.png": "4ad447a43467bd1407c61e594f252cc2dbb6a872e50433c460f914e632a0ef3d",
+    "assets/summer_buildings_04.png": "e5e0238390b2630f0efce6f6408289665ea5e74ab04b4372cb51a6b34a17f8fa",
+    "assets/summer_buildings_01_glow.png": "1e4fc6033bed1d0b4d047fe4c35f3a8911617e4d024b86bb469a47e30d0c5acb",
+    "assets/summer_buildings_03.png": "318556500788177bdcd2e9af1c87e3cc207ffe472ec45fe6fddf1d01b2e6ef3e",
+    "assets/summer_buildings_02.png": "596c7a86d36431ff13ec895e99a506e101ac00b90102f46f765b7f633dcd2f11",
+    "assets/summer_buildings_01.png": "97d116b2e5558f0dc214d6dfd8d57bc1a9a4660ae9209e0eecb42d9306a63da5",
+    "assets/summer_buildings_04_glow.png": "2cd80f2c02955bc259835539734be4cd278165403d60301f5d3c124cd2c3e1d9",
+    "assets/winter_buildings_02.png": "d834d5983db4664ae44b7db800e5e3da204daf5f57b4d083ce5da82d5518abd5",
+    "assets/winter_buildings_01.png": "71648a58a7b9adf02b796c65f97a1e84a6d58a50945031cfb7d78eac8ebc6520",
+    "assets/winter_buildings_02_glow.png": "fb7bfaaaacaf3ca6097a9e982497de98dc5fca82c4318d47e6947fe75204ee04",
+    "assets/summer_buildings_02_glow.png": "868dcdd62a1b766f5b95b3b5b4038fa411d982111e23524e58759bd54821c0e6",
+    "assets/summer_buildings_03_glow.png": "5811f9e10d2c207eb7871dbfac1663d91ca595cafb2458282e3d9325cb97a226"
+  },
+  "swapped_backgrounds": false,
+  "cutouts": {
+    "summer_props_01.png": {
+      "source": "summer_props.png",
+      "crop": [
+        50,
+        65,
+        370,
+        455
+      ],
+      "subject": "Willow",
+      "key_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "size": [
+        321,
+        391
+      ],
+      "source_art_bbox": [
+        56,
+        68,
+        361,
+        443
+      ]
+    },
+    "summer_props_02.png": {
+      "source": "summer_props.png",
+      "crop": [
+        420,
+        20,
+        820,
+        540
+      ],
+      "subject": "Oak",
+      "key_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "size": [
+        374,
+        515
+      ],
+      "source_art_bbox": [
+        453,
+        29,
+        811,
+        528
+      ]
+    },
+    "summer_props_03.png": {
+      "source": "summer_props.png",
+      "crop": [
+        890,
+        175,
+        1210,
+        330
+      ],
+      "subject": "Boat",
+      "key_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "size": [
+        316,
+        149
+      ],
+      "source_art_bbox": [
+        903,
+        184,
+        1203,
+        317
+      ]
+    },
+    "summer_props_04.png": {
+      "source": "summer_props.png",
+      "crop": [
+        100,
+        550,
+        315,
+        805
+      ],
+      "subject": "Pair of children",
+      "key_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "size": [
+        204,
+        245
+      ],
+      "source_art_bbox": [
+        116,
+        560,
+        304,
+        789
+      ]
+    },
+    "summer_props_05.png": {
+      "source": "summer_props.png",
+      "crop": [
+        535,
+        625,
+        735,
+        790
+      ],
+      "subject": "Dog",
+      "key_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "size": [
+        195,
+        156
+      ],
+      "source_art_bbox": [
+        545,
+        636,
+        724,
+        776
+      ]
+    },
+    "winter_props_01.png": {
+      "source": "winter_props.png",
+      "crop": [
+        80,
+        55,
+        400,
+        500
+      ],
+      "subject": "Snowy pine",
+      "key_rgb": [
+        85.0,
+        106.0,
+        125.0
+      ],
+      "size": [
+        323,
+        437
+      ],
+      "source_art_bbox": [
+        84,
+        67,
+        391,
+        488
+      ]
+    },
+    "winter_props_02.png": {
+      "source": "winter_props.png",
+      "crop": [
+        450,
+        30,
+        825,
+        805
+      ],
+      "subject": "Tall white tree",
+      "key_rgb": [
+        85.0,
+        106.0,
+        125.0
+      ],
+      "size": [
+        361,
+        757
+      ],
+      "source_art_bbox": [
+        463,
+        45,
+        808,
+        786
+      ]
+    },
+    "winter_props_03.png": {
+      "source": "winter_props.png",
+      "crop": [
+        840,
+        245,
+        1235,
+        435
+      ],
+      "subject": "Fence",
+      "key_rgb": [
+        85.0,
+        106.0,
+        125.0
+      ],
+      "size": [
+        386,
+        184
+      ],
+      "source_art_bbox": [
+        851,
+        256,
+        1221,
+        424
+      ]
+    },
+    "winter_props_04.png": {
+      "source": "winter_props.png",
+      "crop": [
+        140,
+        565,
+        365,
+        805
+      ],
+      "subject": "Pair of children",
+      "key_rgb": [
+        85.0,
+        105.0,
+        123.0
+      ],
+      "size": [
+        212,
+        228
+      ],
+      "source_art_bbox": [
+        156,
+        574,
+        352,
+        786
+      ]
+    },
+    "winter_props_05.png": {
+      "source": "winter_props.png",
+      "crop": [
+        925,
+        615,
+        1125,
+        780
+      ],
+      "subject": "Dog",
+      "key_rgb": [
+        85.0,
+        106.0,
+        125.0
+      ],
+      "size": [
+        199,
+        156
+      ],
+      "source_art_bbox": [
+        933,
+        629,
+        1116,
+        769
+      ]
+    },
+    "winter_buildings_03.png": {
+      "source": "winter_buildings.png",
+      "crop": [
+        85,
+        610,
+        555,
+        830
+      ],
+      "subject": "Horse + red sleigh",
+      "key_rgb": [
+        87.0,
+        106.0,
+        125.0
+      ],
+      "size": [
+        452,
+        204
+      ],
+      "source_art_bbox": [
+        103,
+        625,
+        539,
+        813
+      ]
+    }
+  },
+  "output_sha256": {
+    "assets/summer_props_01.png": "3ee74aff369ba069e2c9b4f1a76c4e951e23deca9655ddec1f7814f7231d3bd9",
+    "assets/summer_props_02.png": "03090a1057cbf88bb3ec49973b616f67990daf984920081e8d383a730d505625",
+    "assets/summer_props_03.png": "1c86fa8d5fdf5792eab662860f0b57ca1fd701d4fcb0ff337e2c3802bf8b78be",
+    "assets/summer_props_04.png": "b6065a5da509356294bdddfa93290317f1ffe7a2a8f06a1278f492eb0f806ce5",
+    "assets/summer_props_05.png": "c52bb660442c44d7e290f4153107b8062049b586c71e9b2f9a0fa741356a4d49",
+    "assets/winter_props_01.png": "96d1f9db680a563bb08def9c820a053e8ab0ff8eb6f4ed5298bb40b666999a0b",
+    "assets/winter_props_02.png": "531dd36c4d3a992d43027fd36467198fa4153bd1b665056160795bae399ad5c1",
+    "assets/winter_props_03.png": "a6510d432f613fcd5da25a45918a22b326e2c2972022feb9ee51cdcf543351c2",
+    "assets/winter_props_04.png": "6da3a8bfa8d6ce4df649578f87fe76cf71638d4a9916fc7c7225f9b74e928c8b",
+    "assets/winter_props_05.png": "a4f26f73bc837fd76a775e45e4a7d3368de4fbaa4f564b32801abf6e05cf535e",
+    "assets/winter_buildings_03.png": "a09998bd72fbe01c5a73f02345b284dcd89f5f2d24bbc9b03917fce7941b6381",
+    "assets_contact_sheet.png": "232d93286106677b6700eda123740a8e7f7e110d02f987e9ca9a38abf86f1e96"
+  }
+}
