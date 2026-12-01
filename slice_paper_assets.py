@@ -25,8 +25,19 @@ SHEET_BOXES = {
     "spring_trees_p1": [(x, y, 400, 448) for y in (0, 448) for x in (0, 400, 800)],
     "spring_flowers_p1": [(x, y, 400, 448) for y in (0, 448) for x in (0, 400, 800)],
     "spring_flowers_p2": [(x, y, 400, 448) for y in (0, 448) for x in (0, 400, 800)],
+    "summer_cottage": [
+        (278, 16, 476, 359),
+        (816, 70, 186, 140),
+        (22, 261, 114, 249),
+        (784, 217, 217, 255),
+        (172, 351, 96, 99),
+        (276, 396, 80, 135),
+        (368, 390, 351, 154),
+        (679, 383, 224, 155),
+    ],
 }
-WHITE_BACKGROUND_SHEETS = set(SHEET_BOXES)
+# 桃樱两张表的笔画跨格，改用连通域盒（仍走白底去除）
+WHITE_BACKGROUND_SHEETS = set(SHEET_BOXES) | {"spring_peach_forest", "spring_celestial_sakura"}
 
 ANIMAL_RIGS = {
     "fox": {
@@ -242,7 +253,7 @@ def process_sheet(img_path):
         out_path = os.path.join(OUTPUT_DIR, f"{base_name}_{idx:02d}.png")
         card.save(out_path, "PNG")
         print(f"  ✓ 生成: {out_path}", flush=True)
-        if "buildings" in base_name:
+        if "buildings" in base_name or (base_name == "summer_cottage" and idx == 1):
             make_window_glow(card).save(os.path.join(OUTPUT_DIR, f"{base_name}_{idx:02d}_glow.png"), "PNG")
 
 if __name__ == "__main__":

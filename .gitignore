@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+raw_sheets/
+assets/0.png
+assets/*.webp
+assets/圣诞小马.png
+assets/圣诞氛围小马.png
+assets/小兔子.png
+assets/小兔子三视图.png
+assets/棕马.png
+assets/白马.png
+assets/紫蘑菇.png
+assets/红蘑菇.png
+assets/蓝蘑菇.png
+assets/蘑菇.png
+assets/黄蘑菇.png
+assets/黑马.png
