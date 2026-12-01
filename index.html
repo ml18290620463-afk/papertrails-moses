@@ -7,7 +7,7 @@
 <title>四时纸境 · Moses Papertrails</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23809166' d='M32 4 7 44h15v15h20V44h15Z'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--paper:#f5f1e5;--ink:#414a3d;--muted:#737967;--line:#62684c33;--red:#9e4d38}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#e8eadf;color:var(--ink);font-family:Georgia,'Songti SC','Noto Serif SC',serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:2px solid #aa6447;outline-offset:5px}#world{display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair;outline:none}.masthead{position:fixed;top:32px;left:38px;pointer-events:none;transition:opacity 1s}.eyebrow{font:10px/1.6 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;opacity:.68}.masthead h1{font-size:30px;letter-spacing:.19em;font-weight:400;margin:7px 0 8px}.masthead p{font-size:11px;letter-spacing:.1em;opacity:.72;margin:0}.stamp{position:fixed;right:36px;top:33px;text-align:right;pointer-events:none;font-size:11px;letter-spacing:.12em}.compass{font:italic 28px Georgia;margin-bottom:8px}.stamp span{display:block;margin-top:5px}.hint{position:fixed;bottom:87px;left:50%;transform:translateX(-50%);text-align:center;font-size:12px;letter-spacing:.07em;white-space:nowrap;text-shadow:0 1px 8px var(--paper);pointer-events:none;transition:opacity 1s}.hint.quiet{opacity:0}.toolbar{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:0;white-space:nowrap;background:#f7f4e8ed;border:1px solid #faf8e8;box-shadow:0 5px 22px #37422b17;padding:4px 9px;border-radius:3px}.toolbar button{border:0;background:none;padding:10px 13px;font-size:12px}.toolbar button+button{border-left:1px solid var(--line)}.toolbar kbd{font:10px/1.2 system-ui,sans-serif;opacity:.55;margin-right:7px}.toolbar button:hover,.toolbar button[aria-pressed=true]{color:var(--red)}.corner-note{position:fixed;bottom:30px;left:37px;font:9px/1.8 system-ui,sans-serif;letter-spacing:.2em;opacity:.55;pointer-events:none}#toast{position:fixed;left:50%;top:105px;transform:translate(-50%,-8px);opacity:0;transition:opacity .25s,transform .25s;background:#f8f3e6ec;box-shadow:0 4px 20px #3332;padding:10px 20px;font-size:12px;pointer-events:none;border-radius:2px;max-width:85vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}.veil{position:fixed;inset:0;z-index:8;background:#eff0e7;display:grid;place-items:center;text-align:center;transition:opacity .8s}.veil.done{opacity:0;pointer-events:none}.veil h2{font-size:34px;font-weight:400;letter-spacing:.16em;margin:15px}.veil p{font-size:12px;letter-spacing:.12em}.load-rule{height:1px;width:190px;background:#8a967b38;margin:25px auto;overflow:hidden}.load-rule i{display:block;width:0;height:100%;background:#85916d;transition:width .2s}#map-dialog{padding:26px;background:var(--paper);color:var(--ink);border:1px solid #99947b;box-shadow:0 25px 100px #17221866;max-width:min(90vw,570px);width:570px;border-radius:2px}#map-dialog::backdrop{background:#1a292b64;backdrop-filter:blur(5px)}.map-head{display:flex;justify-content:space-between;align-items:center}.map-head h2{font-size:23px;font-weight:400;letter-spacing:.12em;margin:3px 0}.map-head button{border:0;background:none;font-size:25px;padding:5px 10px}.map-subtitle{font:10px/1.8 system-ui,sans-serif;letter-spacing:.15em;opacity:.65;margin:5px 0 20px}#minimap{width:100%;aspect-ratio:1;display:block;border:1px solid #838b6d66;cursor:crosshair;touch-action:none}.map-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:16px;gap:15px}.map-foot span:last-child{opacity:.6}.map-north{text-align:center;font:10px/1.4 system-ui;letter-spacing:.2em;margin-bottom:8px}body.night{--ink:#ede5cc;--muted:#c9cbb8}body.night .toolbar{background:#273447ed;border-color:#b1b8b433}body.night .toolbar button+button{border-color:#c6cccf22}body.night #toast{background:#263448ec}body.night .toolbar button[aria-pressed=true]{color:#f0c680}body.night #map-dialog{color:#414a3d}body.night .hint{text-shadow:0 1px 8px #17233a}#touch-pad{display:none;position:fixed;bottom:100px;left:24px;grid-template-columns:36px 36px 36px;gap:4px}#touch-pad button{width:36px;height:36px;border:1px solid #78806544;background:#f4f0e1c9;border-radius:3px;touch-action:none}#touch-pad button:first-child{grid-column:2}#touch-pad button:nth-child(2){grid-column:1;grid-row:2}#touch-pad button:nth-child(3){grid-column:2;grid-row:2}#touch-pad button:nth-child(4){grid-column:3;grid-row:2}@media(max-width:700px){.masthead{top:24px;left:24px}.masthead h1{font-size:24px}.stamp{right:24px;top:26px}.corner-note{display:none}.toolbar{bottom:22px;padding:3px 5px}.toolbar button{padding:11px 9px;font-size:11px}.toolbar kbd{margin-right:4px}.hint{font-size:10px;white-space:normal;width:88%;bottom:79px;line-height:1.8}#map-dialog{padding:18px}.map-foot{font-size:10px}}@media(pointer:coarse){#touch-pad{display:grid}.hint{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:light;--paper:#f5f1e5;--ink:#414a3d;--muted:#737967;--line:#62684c33;--red:#9e4d38}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#e8eadf;color:var(--ink);font-family:Georgia,'Songti SC','Noto Serif SC',serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:2px solid #aa6447;outline-offset:5px}#world{display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair;outline:none}.masthead{position:fixed;top:32px;left:38px;pointer-events:none;transition:opacity .45s}.eyebrow{font:10px/1.6 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;opacity:.68}.masthead h1{font-size:30px;letter-spacing:.19em;font-weight:400;margin:7px 0 8px}.masthead p{font-size:11px;letter-spacing:.1em;opacity:.72;margin:0}.stamp{position:fixed;right:36px;top:33px;text-align:right;pointer-events:none;font-size:11px;letter-spacing:.12em;transition:opacity .45s}.compass{font:italic 28px Georgia;margin-bottom:8px}.stamp span{display:block;margin-top:5px}.hint{position:fixed;bottom:87px;left:50%;transform:translateX(-50%);text-align:center;font-size:12px;letter-spacing:.07em;white-space:nowrap;text-shadow:0 1px 8px var(--paper);pointer-events:none;transition:opacity 1s}.hint.quiet{opacity:0}.toolbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:0;white-space:nowrap;background:#f7f4e8ed;border:1px solid #faf8e8;box-shadow:0 5px 22px #37422b17;padding:4px 8px;border-radius:4px;transition:opacity .45s}.toolbar button{border:0;background:none;padding:10px 11px;font-size:12px}.toolbar button+button{border-left:1px solid var(--line)}.toolbar kbd{font:10px/1.2 system-ui,sans-serif;opacity:.55;margin-right:6px}.toolbar button:hover,.toolbar button[aria-pressed=true]{color:var(--red)}.corner-note{position:fixed;bottom:30px;left:37px;font:9px/1.8 system-ui,sans-serif;letter-spacing:.2em;opacity:.55;pointer-events:none;transition:opacity .45s}#toast{position:fixed;left:50%;top:105px;transform:translate(-50%,-8px);opacity:0;transition:opacity .25s,transform .25s;background:#f8f3e6ec;box-shadow:0 4px 20px #3332;padding:10px 20px;font-size:12px;pointer-events:none;border-radius:2px;max-width:85vw;text-align:center;z-index:6}#toast.show{opacity:1;transform:translate(-50%,0)}#guide-pill{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);opacity:0;pointer-events:none;background:#f8f3e6e8;border:1px solid #8a836933;box-shadow:0 6px 24px #2f3a2520;padding:8px 16px;border-radius:99px;font-size:11.5px;letter-spacing:.06em;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s,transform .6s;z-index:5}#guide-pill.show{opacity:1;transform:translate(-50%,0)}.veil{position:fixed;inset:0;z-index:8;background:#eff0e7;display:grid;place-items:center;text-align:center;transition:opacity .8s}.veil.done{opacity:0;pointer-events:none}.veil h2{font-size:34px;font-weight:400;letter-spacing:.16em;margin:15px}.veil p{font-size:12px;letter-spacing:.12em}.load-rule{height:1px;width:190px;background:#8a967b38;margin:25px auto;overflow:hidden}.load-rule i{display:block;width:0;height:100%;background:#85916d;transition:width .2s}#season-dock{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 5px;background:#f7f4e8de;border:1px solid #8a83692e;border-radius:99px;box-shadow:0 6px 20px #2c35231a;backdrop-filter:blur(6px);z-index:4;transition:opacity .45s}#season-dock i{width:16px;height:1px;background:var(--line);display:block;margin:1px 0}#season-dock button{width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:none;font-size:11.5px;display:grid;place-items:center;padding:0;transition:background .2s,color .2s,border-color .2s,transform .15s}#season-dock button.active{background:#9e4d38;color:#fbf7ec;border-color:#9e4d38;transform:scale(1.06)}#season-dock button:active{transform:scale(.95)}#joystick{display:none;position:fixed;left:22px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,rgba(248,243,228,.20),rgba(92,82,66,.24));border:1.5px solid rgba(255,250,236,.68);box-shadow:0 6px 22px rgba(32,28,22,.15),inset 0 0 14px rgba(255,250,236,.14);backdrop-filter:blur(3px);touch-action:none;user-select:none;z-index:4;transition:opacity .45s}#joystick .tick{position:absolute;background:rgba(255,250,236,.74);border-radius:1px;pointer-events:none}#joystick .t-n{width:2px;height:8px;left:50%;top:6px;transform:translateX(-50%)}#joystick .t-s{width:2px;height:8px;left:50%;bottom:6px;transform:translateX(-50%)}#joystick .t-w{width:8px;height:2px;top:50%;left:6px;transform:translateY(-50%)}#joystick .t-e{width:8px;height:2px;top:50%;right:6px;transform:translateY(-50%)}#joy-knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(246,240,224,.36);border:1.5px solid rgba(255,250,236,.86);box-shadow:0 2px 10px rgba(30,26,20,.18);pointer-events:none;transition:transform .22s cubic-bezier(.22,1.38,.44,1),border-color .2s,background .2s}#joystick.dragging #joy-knob{transition:border-color .2s,background .2s;background:rgba(248,243,230,.54)}#joystick.running{border-color:rgba(255,232,196,.92);box-shadow:0 6px 24px rgba(158,77,56,.22),inset 0 0 16px rgba(255,236,204,.22)}#joystick.running #joy-knob{border-color:#fff5e0;background:rgba(255,242,218,.64)}body.pure-mode .masthead,body.pure-mode .stamp,body.pure-mode .toolbar,body.pure-mode .corner-note,body.pure-mode .hint,body.pure-mode #season-dock,body.pure-mode #joystick,body.pure-mode #guide-pill{opacity:0!important;pointer-events:none!important}#pure-exit{display:none;position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top,0px));z-index:7;border:1px solid #faf6e8aa;background:#3a4134aa;color:#fbf7ec;padding:7px 14px;border-radius:99px;font-size:11.5px;backdrop-filter:blur(6px)}body.pure-mode #pure-exit{display:block}.paper-dialog{padding:24px;background:var(--paper);color:var(--ink);border:1px solid #99947b;box-shadow:0 25px 100px #17221866;max-width:min(92vw,520px);width:520px;border-radius:4px}.paper-dialog::backdrop{background:#1a292b64;backdrop-filter:blur(5px)}.map-head{display:flex;justify-content:space-between;align-items:center}.map-head h2{font-size:22px;font-weight:400;letter-spacing:.12em;margin:3px 0}.map-head button{border:0;background:none;font-size:25px;padding:4px 10px}.map-subtitle{font:10px/1.8 system-ui,sans-serif;letter-spacing:.15em;opacity:.68;margin:5px 0 16px}#minimap{width:100%;aspect-ratio:1;display:block;border:1px solid #838b6d66;cursor:crosshair;touch-action:none}.map-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:16px;gap:15px}.map-foot span:last-child{opacity:.6}.map-north{text-align:center;font:10px/1.4 system-ui;letter-spacing:.2em;margin-bottom:8px}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.dialog-btn{border:1px solid #78806555;background:#fbf8ef;padding:8px 14px;border-radius:3px;font-size:12px;text-decoration:none;color:inherit}.dialog-btn.primary{background:#9e4d38;border-color:#9e4d38;color:#fbf7ec}#postcard-img{width:100%;max-height:60dvh;object-fit:contain;display:block;border:1px solid #838b6d44;background:#efeae0;border-radius:2px;margin-bottom:14px}body.night{--ink:#ede5cc;--muted:#c9cbb8}body.night .toolbar,body.night #season-dock{background:#273447df;border-color:#b1b8b433}body.night .toolbar button+button,body.night #season-dock i{border-color:#c6cccf22;background:#c6cccf28}body.night #joystick{background:radial-gradient(circle,rgba(188,206,232,.14),rgba(22,32,48,.38));border-color:rgba(218,228,242,.50)}body.night #joystick .tick{background:rgba(218,228,242,.58)}body.night #joy-knob{background:rgba(210,224,244,.26);border-color:rgba(228,236,250,.70)}body.night #joystick.dragging #joy-knob{background:rgba(222,234,250,.44)}body.night #toast,body.night #guide-pill{background:#263448ec;color:#ede5cc}body.night .toolbar button[aria-pressed=true]{color:#f0c680}body.night .paper-dialog{color:#414a3d}body.night .hint{text-shadow:0 1px 8px #17233a}@media(max-width:700px){.masthead{top:20px;left:18px}.masthead h1{font-size:22px}.stamp{right:18px;top:22px}.corner-note{display:none}.toolbar{bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:3px 7px;border-radius:99px;background:#f7f4e8de;backdrop-filter:blur(10px)}.toolbar button{padding:9px 8px;font-size:11px}.toolbar kbd{display:none}.hint{display:none}#joystick{display:block}#season-dock{right:10px}.paper-dialog{padding:16px}.map-foot{font-size:10px}}@media(pointer:coarse){#joystick{display:block}.hint{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -16,11 +16,15 @@
 <div class="stamp"><div class="compass">N ↑</div><span id="season">秋境 · 金叶纷飞</span><span id="day-label">日光 / DAYLIGHT</span><span id="growth-count">贴纸 0 / 0</span></div>
 <div class="hint" id="hint">WASD / 方向键 / 点击行走　·　Shift 奔跑　·　Ctrl 慢走<br>拖拽环顾 · 滚轮远近 · 靠近荒野，贴纸会慢慢长出</div>
 <div class="corner-note">MOSES PAPERTRAILS<br>A WALK THROUGH FOUR SEASONS</div>
-<nav class="toolbar" aria-label="漫游控制"><button id="btn-map" aria-pressed="false"><kbd>Tab</kbd>地图</button><button id="btn-night" aria-pressed="false"><kbd>N</kbd>入夜</button><button id="btn-music" aria-pressed="false"><kbd>M</kbd>音乐</button><button id="btn-view"><kbd>V</kbd><span>立体书</span></button></nav>
-<div id="touch-pad" aria-label="触屏方向键"><button data-code="KeyW" aria-label="向前">↑</button><button data-code="KeyA" aria-label="向左">←</button><button data-code="KeyS" aria-label="向后">↓</button><button data-code="KeyD" aria-label="向右">→</button></div>
+<nav class="toolbar" aria-label="漫游控制"><button id="btn-map" aria-pressed="false"><kbd>Tab</kbd>地图</button><button id="btn-photo"><kbd>P</kbd>拍照</button><button id="btn-night" aria-pressed="false"><kbd>N</kbd>入夜</button><button id="btn-music" aria-pressed="false"><kbd>M</kbd>音乐</button><button id="btn-view"><kbd>V</kbd><span>立体书</span></button></nav>
+<aside id="season-dock" aria-label="四季快捷传送"><button data-season="spring" title="春境 · 桃柳花溪">春</button><button data-season="summer" title="夏境 · 绿荫牧场">夏</button><button data-season="autumn" title="秋境 · 金叶麦田" class="active">秋</button><button data-season="winter" title="冬境 · 雪落冰池">冬</button><i aria-hidden="true"></i><button id="btn-hide-ui" type="button" title="隐藏界面 / 纯净看画">净</button></aside>
+<div id="joystick" aria-label="360度虚拟摇杆"><i class="tick t-n"></i><i class="tick t-s"></i><i class="tick t-w"></i><i class="tick t-e"></i><div id="joy-knob"></div></div>
+<button id="pure-exit" type="button">退出纯净模式</button>
+<div id="guide-pill" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="loading" class="veil"><div><div class="eyebrow">Moses Papertrails</div><h2>一纸，四时。</h2><div class="load-rule"><i id="load-progress"></i></div><p id="load-status">正在展开山谷…</p></div></div>
-<dialog id="map-dialog" aria-labelledby="map-title"><div class="map-head"><h2 id="map-title">山谷手绘图</h2><button id="close-map" aria-label="关闭地图">×</button></div><p class="map-subtitle">S-CURVE VALLEY · 点击陆地，去往那里 · <span id="map-current">当前 · 秋境 · 金叶麦田</span></p><div class="map-north">N ↑ S 弯流线四季山谷 · 西北秋野(麦垛农人) · 东北冬雪(雪松柴屋)</div><canvas id="minimap" width="720" height="720" aria-label="可点击传送的俯视地图"></canvas><div class="map-foot"><span>朱红圆点 · 你的位置</span><span>西南 春(12种春花/石桥) · 东南 夏(湖畔牧场/牛羊) · 西北 秋(丰收麦野) · 东北 冬(雪原冰池)</span></div></dialog>
+<dialog id="map-dialog" class="paper-dialog" aria-labelledby="map-title"><div class="map-head"><h2 id="map-title">山谷手绘图</h2><button id="close-map" aria-label="关闭地图">×</button></div><p class="map-subtitle">S-CURVE VALLEY · 点击陆地，去往那里 · <span id="map-current">当前 · 秋境 · 金叶麦田</span></p><div class="map-north">N ↑ S 弯流线四季山谷 · 西北秋野(麦垛农人) · 东北冬雪(雪松柴屋)</div><canvas id="minimap" width="720" height="720" aria-label="可点击传送的俯视地图"></canvas><div class="map-foot"><span>朱红圆点 · 你的位置</span><span>西南 春(12种春花/石桥) · 东南 夏(湖畔牧场/牛羊) · 西北 秋(丰收麦野) · 东北 冬(雪原冰池)</span></div></dialog>
+<dialog id="photo-dialog" class="paper-dialog" aria-labelledby="photo-title"><div class="map-head"><h2 id="photo-title">四时留影明信片</h2><button id="close-photo" aria-label="关闭明信片">×</button></div><p class="map-subtitle">POSTCARD · 长按图片即可保存分享</p><img id="postcard-img" alt="四时纸境明信片"><div class="dialog-actions"><button type="button" class="dialog-btn" id="btn-pure-mode">纯净看画</button><a id="btn-download-card" class="dialog-btn primary" download="papertrails-moses-postcard.png">下载明信片</a></div></dialog>
 <script type="module">
 import * as THREE from './vendor/three.module.js';
 const $ = id => document.getElementById(id);
@@ -37,7 +41,7 @@ function random(){seed = (1664525 * seed + 1013904223) >>> 0;return seed / 42949
 const state = {ready:false,time:0,night:0,nightTarget:0,view:0,yaw:0,zoom:1,music:false,path:[],walked:0,season:'autumn',seasonWeights:{spring:0,summer:0,autumn:1,winter:0},growth:{grown:0,total:0},sleigh:{phase:'waiting',progress:0,triggers:0}};
 let toastTimer;
 function toast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200);}
-function interact(){$('hint').classList.add('quiet');}
+function interact(){$('hint').classList.add('quiet');const gp=$('guide-pill');if(gp)gp.classList.remove('show');}
 async function boot(){
 const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)*.9);renderer.setSize(innerWidth,innerHeight);
@@ -160,7 +164,7 @@ function getSeasonWeights(x,z){if(z===undefined){z=x;x=-22.5*S;}const wx=wrap(x-
 const seasonDetails={spring:{label:'春境 · 桃柳花溪',destination:'春雨溪岸'},summer:{label:'夏境 · 绿荫牧场',destination:'夏日牧场'},autumn:{label:'秋境 · 金叶麦田',destination:'金秋麦野'},winter:{label:'冬境 · 雪落冰池',destination:'冬日雪原'}};
 const pairLabels={'autumn+spring':'春秋之间 · 麦野衔花','spring+summer':'春夏之间 · 花海渐浓','summer+winter':'冬夏之间 · 绿野映雪','autumn+winter':'秋冬之间 · 初雪将至','spring+winter':'冬春之间 · 融雪初芽','autumn+summer':'夏秋之间 · 叶色渐深'};
 function getSeasonState(x,z,weights=getSeasonWeights(x,z)){const season=Object.keys(weights).reduce((best,key)=>weights[key]>weights[best]?key:best,'autumn'),active=Object.keys(weights).filter(key=>weights[key]>.12).sort();let label=seasonDetails[season].label;if(active.length>=3)label='四时交汇 · S弯岔口';else if(active.length===2)label=pairLabels[`${active[0]}+${active[1]}`]||`${seasonDetails[active[0]].destination} · ${seasonDetails[active[1]].destination}`;return {weights,season,label,destination:seasonDetails[season].destination};}
-function syncSeasonState(weights){const info=getSeasonState(hero.position.x,hero.position.z,weights);Object.assign(state.seasonWeights,info.weights);state.season=info.season;if(state.seasonLabel!==info.label){state.seasonLabel=info.label;$('season').textContent=info.label;$('map-current').textContent=`当前 · ${info.label}`;}return info;}
+function syncSeasonState(weights){const info=getSeasonState(hero.position.x,hero.position.z,weights);Object.assign(state.seasonWeights,info.weights);state.season=info.season;if(state.seasonLabel!==info.label){state.seasonLabel=info.label;$('season').textContent=info.label;$('map-current').textContent=`当前 · ${info.label}`;}for(const b of document.querySelectorAll('#season-dock button'))b.classList.toggle('active',b.dataset.season===info.season);return info;}
 function autumnFactor(x,z){return getSeasonWeights(x,z).autumn;}
 const groundGeometry=new THREE.PlaneGeometry(WORLD,WORLD,WORLD,WORLD);groundGeometry.rotateX(-Math.PI/2);
 const gp=groundGeometry.attributes.position,gn=groundGeometry.attributes.normal,nVec=new THREE.Vector3(),nEps=.55;
@@ -190,7 +194,41 @@ for(let iz=0;iz<512;iz++)for(let ix=0;ix<512;ix++){
 }
 const waterDataTex=new THREE.DataTexture(waterBytes,512,512,THREE.RGBAFormat);
 waterDataTex.flipY=true;waterDataTex.wrapS=waterDataTex.wrapT=THREE.RepeatWrapping;waterDataTex.magFilter=waterDataTex.minFilter=THREE.LinearFilter;waterDataTex.needsUpdate=true;
-const groundSeasonUniforms={uSeasonSpring:{value:0},uSeasonSummer:{value:0},uSeasonAutumn:{value:1},uSeasonWinter:{value:0},uSeasonMelt:{value:0},uTime:{value:0},uNight:{value:0},uHeroPos:{value:new THREE.Vector3()},uWaterTex:{value:waterDataTex}},groundMaterial=new THREE.MeshStandardMaterial({map:textures.ground_dual,roughness:1,metalness:0});
+const flowBytes=new Uint8Array(256*256*4);
+for(let iz=0;iz<256;iz++)for(let ix=0;ix<256;ix++){
+ const sx=ix*2,sz=iz*2;
+ let gx=0,gz=0,wSum=0;
+ for(let dz=-5;dz<=5;dz++)for(let dx=-5;dx<=5;dx++){
+  const r2=dx*dx+dz*dz;if(!r2||r2>28)continue;
+  const nx=(sx+dx+512)%512,nz=(sz+dz+512)%512,w=waterTemp[(nz*512+nx)*3];
+  gx+=dx/r2*w;gz+=dz/r2*w;if(r2<=16)wSum+=w;
+ }
+ // Tangent perpendicular to shoreline normal, oriented downstream (-0.72, +0.69 in world xz)
+ let tx=-gz,tz=gx;
+ const tLen=Math.hypot(tx,tz);
+ if(tLen>.05){tx/=tLen;tz/=tLen;if(tx*(-.72)+tz*.69<0){tx=-tx;tz=-tz;}}
+ else{tx=-.72;tz=.69;}
+ const fx=tx*.68+(-.72)*.32,fz=tz*.68+.69*.32,fn=Math.hypot(fx,fz)||1;
+ const o=(iz*256+ix)*4;
+ flowBytes[o]=Math.round((fx/fn*.5+.5)*255);
+ flowBytes[o+1]=Math.round((fz/fn*.5+.5)*255);
+ flowBytes[o+2]=Math.round(clamp(wSum/45,0,1)*255);
+ flowBytes[o+3]=255;
+}
+const waterFlowTex=new THREE.DataTexture(flowBytes,256,256,THREE.RGBAFormat);
+waterFlowTex.flipY=true;waterFlowTex.wrapS=waterFlowTex.wrapT=THREE.RepeatWrapping;waterFlowTex.magFilter=waterFlowTex.minFilter=THREE.LinearFilter;waterFlowTex.needsUpdate=true;
+const brushNoiseTex=canvasTexture(256,256,c=>{
+ c.fillStyle='#808080';c.fillRect(0,0,256,256);
+ for(let i=0;i<900;i++){
+  const x=random()*256,y=random()*256,len=14+random()*32,lw=.7+random()*1.4,v=Math.round(92+random()*78);
+  c.strokeStyle=`rgba(${v},${v},${v},0.34)`;c.lineWidth=lw;c.lineCap='round';
+  for(const ox of [-256,0,256])for(const oy of [-256,0,256]){
+   c.beginPath();c.moveTo(x+ox,y+oy);c.quadraticCurveTo(x+ox+len*.5,y+oy+(random()-.5)*2.4,x+ox+len,y+oy+(random()-.5)*1.8);c.stroke();
+  }
+ }
+});
+brushNoiseTex.wrapS=brushNoiseTex.wrapT=THREE.RepeatWrapping;
+const groundSeasonUniforms={uSeasonSpring:{value:0},uSeasonSummer:{value:0},uSeasonAutumn:{value:1},uSeasonWinter:{value:0},uSeasonMelt:{value:0},uTime:{value:0},uNight:{value:0},uHeroPos:{value:new THREE.Vector3()},uWaterTex:{value:waterDataTex},uFlowTex:{value:waterFlowTex},uBrushTex:{value:brushNoiseTex}},groundMaterial=new THREE.MeshStandardMaterial({map:textures.ground_dual,roughness:1,metalness:0});
 groundMaterial.onBeforeCompile=shader=>{
  Object.assign(shader.uniforms,groundSeasonUniforms);
  shader.vertexShader=shader.vertexShader
@@ -199,38 +237,46 @@ groundMaterial.onBeforeCompile=shader=>{
    vWaterData=texture2D(uWaterTex,uv);
    vec3 wPosEst=(modelMatrix*vec4(transformed,1.0)).xyz;
    float vPopWater=1.0-smoothstep(26.0,35.0,length(wPosEst.xz-uHeroPos.xz));
-   float vWaveAmp=mix(0.018,0.005,uSeasonWinter)*(0.35+0.65*vPopWater);
-   transformed.y+=sin(wPosEst.x*1.65+wPosEst.z*1.35+uTime*1.55)*cos(wPosEst.z*1.85-uTime*1.15)*vWaveAmp*vWaterData.r;`)
+   float vWaveAmp=mix(0.0055,0.0015,uSeasonWinter)*(0.35+0.65*vPopWater);
+   transformed.y+=sin(wPosEst.x*1.3-wPosEst.z*1.1+uTime*1.15)*vWaveAmp*vWaterData.r;`)
   .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvPaperWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
  shader.fragmentShader=shader.fragmentShader
-  .replace('#include <common>','#include <common>\nvarying vec3 vPaperWorld;\nvarying vec4 vWaterData;\nuniform sampler2D uWaterTex;\nuniform float uSeasonSpring,uSeasonSummer,uSeasonAutumn,uSeasonWinter,uSeasonMelt,uTime,uNight;\nuniform vec3 uHeroPos;')
+  .replace('#include <common>','#include <common>\nvarying vec3 vPaperWorld;\nvarying vec4 vWaterData;\nuniform sampler2D uWaterTex,uFlowTex,uBrushTex;\nuniform float uSeasonSpring,uSeasonSummer,uSeasonAutumn,uSeasonWinter,uSeasonMelt,uTime,uNight;\nuniform vec3 uHeroPos;')
   .replace('#include <map_fragment>',`#include <map_fragment>
    vec4 wData=texture2D(uWaterTex,vMapUv);
    float waterMask=wData.r,shoreMask=wData.g,iceMask=wData.b,bridgeEddy=wData.a;
    float popWater=1.0-smoothstep(26.0,35.0,length(vPaperWorld.xz-uHeroPos.xz));
    if(waterMask>0.01){
-    float flowSpeed=mix(0.026,0.011,uSeasonWinter)*(0.35+0.65*popWater);
-    float p0=fract(uTime*flowSpeed),p1=fract(uTime*flowSpeed+0.5);
+    vec4 fData=texture2D(uFlowTex,vMapUv);
+    vec2 wFlow=normalize(fData.rg*2.0-1.0);
+    vec2 uvFlow=vec2(wFlow.x,-wFlow.y);
+    float speedBase=mix(0.019,0.008,uSeasonWinter)*(0.4+0.6*popWater);
+    float p0=fract(uTime*speedBase),p1=fract(uTime*speedBase+0.5);
     float blendW=abs(p0*2.0-1.0);
-    vec2 flowDir=normalize(vec2(-0.72,-0.68)+vec2(0.18*sin(vMapUv.y*18.0),0.14*cos(vMapUv.x*18.0)));
-    vec3 flowA=texture2D(map,vMapUv-flowDir*p0*0.011).rgb;
-    vec3 flowB=texture2D(map,vMapUv-flowDir*p1*0.011).rgb;
-    diffuseColor.rgb=mix(diffuseColor.rgb,mix(flowA,flowB,blendW),waterMask*0.86);
-    float along=dot(vPaperWorld.xz,vec2(-0.72,0.69));
-    float across=dot(vPaperWorld.xz,vec2(0.69,0.72));
-    float crestA=sin(along*2.7-uTime*1.85+sin(across*1.35)*1.45);
-    float crestB=sin(along*4.4-uTime*2.35-cos(across*2.1)*1.15);
-    float ripple=smoothstep(0.56,0.96,crestA*0.6+crestB*0.4)*waterMask*(0.35+0.65*popWater);
-    float eddyRing=smoothstep(0.62,0.96,sin(along*5.2-uTime*2.8+sin(across*3.4)*1.8))*bridgeEddy*waterMask*(0.45+0.55*popWater);
-    float bankFoam=smoothstep(0.35,0.92,sin(along*3.6-uTime*1.6+across*1.9))*shoreMask*(0.35+0.65*popWater);
-    vec3 seasonWaterTint=vec3(0.88,0.99,0.97)*uSeasonSpring+vec3(0.92,1.02,1.04)*uSeasonSummer+vec3(1.04,0.96,0.85)*uSeasonAutumn+vec3(0.84,0.91,0.98)*uSeasonWinter;
+    vec3 flowA=texture2D(map,vMapUv-uvFlow*p0*0.0085).rgb;
+    vec3 flowB=texture2D(map,vMapUv-uvFlow*p1*0.0085).rgb;
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(flowA,flowB,blendW),waterMask*0.82);
+    float along=dot(vPaperWorld.xz,wFlow);
+    float across=dot(vPaperWorld.xz,vec2(-wFlow.y,wFlow.x));
+    vec2 strokeUv1=vec2(along*0.085-uTime*mix(0.068,0.026,uSeasonWinter),across*0.24);
+    vec2 strokeUv2=vec2(along*0.145-uTime*mix(0.112,0.042,uSeasonWinter)+0.37,across*0.38+0.19);
+    vec2 strokeUv3=vec2(along*0.052-uTime*mix(0.042,0.016,uSeasonWinter)+0.61,across*0.16+0.53);
+    float b1=texture2D(uBrushTex,strokeUv1).r;
+    float b2=texture2D(uBrushTex,strokeUv2).r;
+    float b3=texture2D(uBrushTex,strokeUv3).r;
+    float darkCurrent=smoothstep(0.46,0.28,b3*0.65+b1*0.35)*waterMask*(0.35+0.65*popWater);
+    float fineFilament=smoothstep(0.57,0.78,b1*0.55+b2*0.45)*waterMask*(0.35+0.65*popWater);
+    float eddySwirl=smoothstep(0.56,0.82,b2*0.7+0.3*sin(along*3.4-uTime*1.4+across*2.2))*bridgeEddy*waterMask*(0.45+0.55*popWater);
+    float shoreThread=smoothstep(0.54,0.80,b1*0.6+b2*0.4)*shoreMask*(0.35+0.65*popWater);
+    vec3 seasonWaterTint=vec3(0.89,0.98,0.96)*uSeasonSpring+vec3(0.92,1.01,1.03)*uSeasonSummer+vec3(1.03,0.96,0.86)*uSeasonAutumn+vec3(0.85,0.91,0.98)*uSeasonWinter;
     diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*seasonWaterTint,waterMask*0.42);
-    vec3 glintCol=mix(vec3(0.95,0.98,0.97),vec3(0.76,0.86,0.98),uNight);
-    diffuseColor.rgb=mix(diffuseColor.rgb,glintCol,(ripple*0.24+eddyRing*0.28+bankFoam*0.22)*(1.0-uSeasonWinter*0.45));
+    diffuseColor.rgb*=1.0-darkCurrent*0.13*(1.0-uSeasonWinter*0.4);
+    vec3 glintCol=mix(vec3(0.94,0.97,0.95),vec3(0.75,0.85,0.97),uNight);
+    diffuseColor.rgb=mix(diffuseColor.rgb,glintCol,(fineFilament*0.16+eddySwirl*0.18+shoreThread*0.15)*(1.0-uSeasonWinter*0.48));
    }
    if(iceMask>0.02){
-    float iceSheen=smoothstep(0.72,0.98,sin(vPaperWorld.x*1.6+vPaperWorld.z*1.4+uTime*0.35)*cos(vPaperWorld.z*2.1-uTime*0.22));
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.92,0.97,1.0),iceMask*iceSheen*0.22*uSeasonWinter);
+    float iceSheen=smoothstep(0.74,0.98,sin(vPaperWorld.x*1.5+vPaperWorld.z*1.3+uTime*0.28)*cos(vPaperWorld.z*1.9-uTime*0.18));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.92,0.97,1.0),iceMask*iceSheen*0.20*uSeasonWinter);
    }
    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,0.96,0.78),uSeasonAutumn*0.14);
    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.88,1.10,0.82),uSeasonSpring*0.14);
@@ -239,7 +285,7 @@ groundMaterial.onBeforeCompile=shader=>{
    float meltPatch=smoothstep(-0.28,0.32,sin(vMapUv.x*51.0+sin(vMapUv.y*37.0))*cos(vMapUv.y*43.0-vMapUv.x*19.0));
    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.75,0.81,0.70),meltPatch*uSeasonMelt*0.28);
   `)
-  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.46,uSeasonMelt*0.55);\nroughnessFactor=mix(roughnessFactor,0.24,vWaterData.r*(1.0-uSeasonWinter*0.45));\nroughnessFactor=mix(roughnessFactor,0.32,vWaterData.b*uSeasonWinter);');
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.46,uSeasonMelt*0.55);\nroughnessFactor=mix(roughnessFactor,0.26,vWaterData.r*(1.0-uSeasonWinter*0.45));\nroughnessFactor=mix(roughnessFactor,0.32,vWaterData.b*uSeasonWinter);');
 };groundMaterial.customProgramCacheKey=()=> 'paper-season-ground-v4';
 const autumnTextures={};
 function autumnTreeTexture(source,target){const c=document.createElement('canvas');c.width=source.image.width;c.height=source.image.height;const ctx=c.getContext('2d');ctx.drawImage(source.image,0,0);const img=ctx.getImageData(0,0,c.width,c.height),d=img.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const green=d[i+1]-Math.max(d[i],d[i+2]);if(green>7&&d[i+1]>42){const a=clamp((green-7)/68,0,.88),lum=.68+.32*(d[i+1]/255);d[i]=lerp(d[i],target[0]*lum,a);d[i+1]=lerp(d[i+1],target[1]*lum,a);d[i+2]=lerp(d[i+2],target[2]*lum,a);}}ctx.putImageData(img,0,0);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tex;}
@@ -1097,14 +1143,102 @@ let audioCtx=null,master=null,musicTimer=null,nextNote=0,noteIndex=0;const notes
 function playNote(midi,time,duration,gain){const osc=audioCtx.createOscillator(),overtone=audioCtx.createOscillator(),env=audioCtx.createGain(),harmonic=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();const hz=440*2**((midi-69)/12);osc.type='sine';osc.frequency.value=hz;overtone.type='triangle';overtone.frequency.value=hz*2;harmonic.gain.value=.11;filter.type='lowpass';filter.frequency.value=1350;env.gain.setValueAtTime(.0001,time);env.gain.exponentialRampToValueAtTime(gain,time+.035);env.gain.exponentialRampToValueAtTime(.0001,time+duration);osc.connect(env);overtone.connect(harmonic);harmonic.connect(env);env.connect(filter);filter.connect(master);osc.start(time);overtone.start(time);osc.stop(time+duration+.05);overtone.stop(time+duration+.05);osc.onended=()=>{osc.disconnect();overtone.disconnect();harmonic.disconnect();env.disconnect();filter.disconnect();};}
 function scheduleMusic(){while(nextNote<audioCtx.currentTime+.25){const n=notes[noteIndex%notes.length];playNote(60+n,nextNote,2,.1);if(noteIndex%4===0){playNote(noteIndex%8===0?48:43,nextNote,3.2,.07);playNote(55,nextNote+.12,2.5,.03);}noteIndex++;nextNote+=.66;}}
 async function toggleMusic(){if(!audioCtx){audioCtx=new AudioContext();master=audioCtx.createGain();master.gain.value=0;master.connect(audioCtx.destination);}await audioCtx.resume();state.music=!state.music;master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(state.music?.55:0,audioCtx.currentTime,.18);$('btn-music').setAttribute('aria-pressed',String(state.music));if(state.music){nextNote=audioCtx.currentTime+.05;scheduleMusic();musicTimer=setInterval(scheduleMusic,100);}else{clearInterval(musicTimer);musicTimer=null;}}
-$('btn-map').onclick=toggleMap;$('btn-night').onclick=toggleNight;$('btn-view').onclick=cycleView;$('btn-music').onclick=()=>toggleMusic().catch(()=>toast('浏览器未能开启声音，请再点击音乐按钮。'));
+const photoDialog=$('photo-dialog');
+function capturePostcard(){
+ render();
+ const pc=document.createElement('canvas');pc.width=900;pc.height=1200;
+ const ctx=pc.getContext('2d');
+ ctx.fillStyle='#f7f3e7';ctx.fillRect(0,0,900,1200);
+ ctx.strokeStyle='#cfc5ae';ctx.lineWidth=2;ctx.strokeRect(26,26,848,1148);
+ const fx=48,fy=54,fw=804,fh=896;
+ const sw=canvas.width,sh=canvas.height,srcRatio=sw/sh,dstRatio=fw/fh;
+ let sx=0,sy=0,cw=sw,ch=sh;
+ if(srcRatio>dstRatio){cw=sh*dstRatio;sx=(sw-cw)/2;}else{ch=sw/dstRatio;sy=(sh-ch)/2;}
+ ctx.drawImage(canvas,sx,sy,cw,ch,fx,fy,fw,fh);
+ ctx.strokeStyle='#8c836966';ctx.lineWidth=1.5;ctx.strokeRect(fx,fy,fw,fh);
+ ctx.fillStyle='#414a3d';ctx.font='400 38px Georgia,"Songti SC",serif';ctx.fillText('四时纸境',54,1022);
+ ctx.fillStyle='#737967';ctx.font='16px system-ui,sans-serif';ctx.fillText('MOSES PAPERTRAILS · A WALK THROUGH FOUR SEASONS',54,1056);
+ const today=new Date().toISOString().slice(0,10);
+ ctx.fillStyle='#565e4e';ctx.font='21px Georgia,"Songti SC",serif';ctx.fillText(`${state.seasonLabel||'秋境 · 金叶麦田'}  ·  ${today}`,54,1112);
+ ctx.strokeStyle='#a04a36';ctx.lineWidth=3;ctx.strokeRect(762,1018,82,82);
+ ctx.fillStyle='#a04a36';ctx.font='bold 28px Georgia,"Songti SC",serif';ctx.fillText('四时',775,1054);ctx.fillText('纸境',775,1088);
+ return pc.toDataURL('image/png');
+}
+function openPhotoCard(){
+ interact();keys.clear();
+ const dataUrl=capturePostcard();
+ $('postcard-img').src=dataUrl;$('btn-download-card').href=dataUrl;
+ if(!photoDialog.open)photoDialog.showModal();
+}
+photoDialog.addEventListener('click',e=>{if(e.target===photoDialog){const r=photoDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)photoDialog.close();}});
+$('close-photo').onclick=()=>photoDialog.close();
+function enterPureMode(){photoDialog.close();document.body.classList.add('pure-mode');toast('已隐藏界面，右上角可恢复显示。');}
+$('btn-pure-mode').onclick=enterPureMode;$('btn-hide-ui').onclick=enterPureMode;
+$('pure-exit').onclick=()=>document.body.classList.remove('pure-mode');
+const seasonSpots={spring:[-22.5*S,29*S,'春境 · 桃柳花溪'],summer:[15*S,16*S,'夏境 · 绿荫牧场'],autumn:[-14*S,-25*S,'秋境 · 金叶麦田'],winter:[20*S,-25*S,'冬境 · 雪落冰池']};
+function jumpSeason(key){
+ const spot=seasonSpots[key];if(!spot)return false;
+ interact();
+ if(teleport(spot[0],spot[1])){toast(`已切换至 ${spot[2]}`);return true;}
+ return false;
+}
+for(const btn of document.querySelectorAll('#season-dock button[data-season]'))btn.onclick=()=>jumpSeason(btn.dataset.season);
+$('btn-map').onclick=toggleMap;$('btn-photo').onclick=openPhotoCard;$('btn-night').onclick=toggleNight;$('btn-view').onclick=cycleView;$('btn-music').onclick=()=>toggleMusic().catch(()=>toast('浏览器未能开启声音，请再点击音乐按钮。'));
 const movementKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','ControlLeft','ControlRight'];
-window.addEventListener('keydown',e=>{if(e.metaKey||e.altKey)return;const code=e.code;if(movementKeys.includes(code)||['Tab','KeyN','KeyM','KeyV','Space'].includes(code))e.preventDefault();if(e.repeat)return;if(code==='Tab'){toggleMap();return;}if(mapDialog.open)return;if(movementKeys.includes(code)){keys.add(code);interact();}if(code==='KeyN')toggleNight();if(code==='KeyM')$('btn-music').click();if(code==='KeyV')cycleView();});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
-for(const button of document.querySelectorAll('[data-code]')){button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);keys.add(button.dataset.code);interact();});for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,()=>keys.delete(button.dataset.code));}
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let drag=null;
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;canvas.focus({preventScroll:true});drag={x:e.clientX,y:e.clientY,last:e.clientX,moved:false};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;if(drag.moved){state.yaw-=(e.clientX-drag.last)*.005;interact();}drag.last=e.clientX;});
-canvas.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved)return;pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(groundTiles,false)[0];if(hit)setRoute(hit.point.x,hit.point.z);});canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('lostpointercapture',()=>drag=null);
+window.addEventListener('keydown',e=>{if(e.metaKey||e.altKey)return;const code=e.code;if(movementKeys.includes(code)||['Tab','KeyN','KeyM','KeyV','KeyP','Space'].includes(code))e.preventDefault();if(e.repeat)return;if(code==='Tab'){toggleMap();return;}if(code==='Escape'&&document.body.classList.contains('pure-mode')){document.body.classList.remove('pure-mode');return;}if(mapDialog.open||photoDialog.open)return;if(movementKeys.includes(code)){keys.add(code);interact();}if(code==='KeyN')toggleNight();if(code==='KeyM')$('btn-music').click();if(code==='KeyV')cycleView();if(code==='KeyP')openPhotoCard();});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();resetJoystick();});
+const joyEl=$('joystick'),joyKnob=$('joy-knob'),joyInput={active:false,x:0,y:0,mag:0,pid:null,floatX:0,floatY:0,floating:false};
+function setJoystick(nx,ny,active=true){
+ const r=Math.hypot(nx,ny),clamped=Math.min(1,r),ux=r>1e-4?nx/r*clamped:0,uy=r>1e-4?ny/r*clamped:0;
+ joyInput.active=active&&clamped>.07;joyInput.x=ux;joyInput.y=uy;joyInput.mag=clamped;
+ if(joyKnob)joyKnob.style.transform=`translate(${ux*36}px,${uy*36}px)`;
+ if(joyEl){joyEl.classList.toggle('dragging',active);joyEl.classList.toggle('running',active&&clamped>=.82);}
+}
+function resetJoystick(){joyInput.pid=null;joyInput.floating=false;setJoystick(0,0,false);if(joyEl){joyEl.style.left='';joyEl.style.top='';joyEl.style.bottom='';}}
+if(joyEl){
+ const updateJoy=e=>{const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;setJoystick((e.clientX-cx)/38,(e.clientY-cy)/38,true);interact();};
+ joyEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();joyInput.pid=e.pointerId;joyInput.floating=false;joyEl.setPointerCapture(e.pointerId);updateJoy(e);});
+ joyEl.addEventListener('pointermove',e=>{if(joyInput.pid!==e.pointerId)return;e.preventDefault();updateJoy(e);});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])joyEl.addEventListener(ev,e=>{if(joyInput.pid===e.pointerId)resetJoystick();});
+}
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),camPointers=new Map();let drag=null,floatCandidate=null,pinchDist=0;
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+ const canFloatJoy=e.pointerType==='touch'&&joyInput.pid===null&&camPointers.size===0&&e.clientX<innerWidth*.48&&e.clientY>innerHeight*.34&&!document.body.classList.contains('pure-mode');
+ if(canFloatJoy){floatCandidate={id:e.pointerId,x:e.clientX,y:e.clientY,engaged:false};return;}
+ camPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(camPointers.size===2){const pts=[...camPointers.values()];pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);drag=null;}
+ else if(camPointers.size===1){drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,moved:false};}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(floatCandidate&&floatCandidate.id===e.pointerId){
+  if(!floatCandidate.engaged&&Math.hypot(e.clientX-floatCandidate.x,e.clientY-floatCandidate.y)>7){
+   floatCandidate.engaged=true;joyInput.pid=e.pointerId;joyInput.floating=true;
+   joyInput.floatX=clamp(floatCandidate.x,68,innerWidth*.48);joyInput.floatY=clamp(floatCandidate.y,90,innerHeight-90);
+   if(joyEl){joyEl.style.left=`${joyInput.floatX-56}px`;joyEl.style.top=`${joyInput.floatY-56}px`;joyEl.style.bottom='auto';}
+  }
+  if(floatCandidate.engaged){setJoystick((e.clientX-joyInput.floatX)/38,(e.clientY-joyInput.floatY)/38,true);interact();}
+  return;
+ }
+ if(!camPointers.has(e.pointerId))return;
+ camPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(camPointers.size===2){const pts=[...camPointers.values()],d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchDist>10&&d>10){state.zoom=clamp(state.zoom*(pinchDist/d),.68,1.42);interact();}pinchDist=d;return;}
+ if(!drag||drag.id!==e.pointerId)return;
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+ if(drag.moved){state.yaw-=(e.clientX-drag.last)*.0052;interact();}
+ drag.last=e.clientX;
+});
+const endCanvasPtr=e=>{
+ if(floatCandidate&&floatCandidate.id===e.pointerId){const tapped=!floatCandidate.engaged;floatCandidate=null;if(joyInput.pid===e.pointerId)resetJoystick();return tapped;}
+ camPointers.delete(e.pointerId);if(camPointers.size<2)pinchDist=0;return false;
+};
+canvas.addEventListener('pointerup',e=>{
+ const tappedLeft=endCanvasPtr(e);
+ if(tappedLeft){pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(groundTiles,false)[0];if(hit)setRoute(hit.point.x,hit.point.z);return;}
+ if(!drag||drag.id!==e.pointerId)return;
+ const moved=drag.moved;drag=null;if(moved)return;
+ pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(groundTiles,false)[0];if(hit)setRoute(hit.point.x,hit.point.z);
+});
+canvas.addEventListener('pointercancel',e=>{endCanvasPtr(e);drag=null;});canvas.addEventListener('lostpointercapture',e=>{endCanvasPtr(e);drag=null;});
 canvas.addEventListener('wheel',e=>{e.preventDefault();state.zoom=clamp(state.zoom*Math.exp(e.deltaY*.00065),.68,1.42);},{passive:false});
 const springSky=new THREE.Color('#e8f1e7'),summerSky=new THREE.Color('#eef2e6'),autumnSky=new THREE.Color('#eee1c6'),winterSky=new THREE.Color('#e7edf0'),nightSky=new THREE.Color('#233147'),springFog=new THREE.Color('#dcebe4'),summerFog=new THREE.Color('#e2ebdc'),autumnFog=new THREE.Color('#ddcfad'),winterFog=new THREE.Color('#dbe5e9'),springHemi=new THREE.Color('#edf6e8'),summerHemi=new THREE.Color('#f9f6ea'),autumnHemi=new THREE.Color('#f7e8ca'),winterHemi=new THREE.Color('#eaf3f8'),nightHemi=new THREE.Color('#9aaed0'),springHemiGround=new THREE.Color('#8caa72'),summerHemiGround=new THREE.Color('#8b9675'),autumnHemiGround=new THREE.Color('#92724d'),winterHemiGround=new THREE.Color('#89989e'),springSun=new THREE.Color('#fff1cf'),summerSun=new THREE.Color('#fff7dc'),autumnSun=new THREE.Color('#ffd09a'),winterSun=new THREE.Color('#eef5ff'),nightSun=new THREE.Color('#b0c7ee'),springFill=new THREE.Color('#d9eee8'),summerFill=new THREE.Color('#e8f0f2'),autumnFill=new THREE.Color('#ead8bc'),winterFill=new THREE.Color('#dce8f2'),springSkirt=new THREE.Color('#9fbf88'),summerSkirt=new THREE.Color('#aab59b'),autumnSkirt=new THREE.Color('#b9a06a'),winterSkirt=new THREE.Color('#c8cfce'),white=new THREE.Color('#ffffff'),nightBackdrop=new THREE.Color('#405779'),mixedSky=new THREE.Color(),mixedFog=new THREE.Color(),mixedHemi=new THREE.Color(),mixedHemiGround=new THREE.Color(),mixedSun=new THREE.Color(),mixedFill=new THREE.Color(),mixedSkirt=new THREE.Color();
 function mixSeasonColor(target,spring,summer,autumn,winter,weights){target.copy(spring).multiplyScalar(weights.spring);target.r+=summer.r*weights.summer+autumn.r*weights.autumn+winter.r*weights.winter;target.g+=summer.g*weights.summer+autumn.g*weights.autumn+winter.g*weights.winter;target.b+=summer.b*weights.summer+autumn.b*weights.autumn+winter.b*weights.winter;return target;}
@@ -1133,14 +1267,26 @@ function updateWeather(dt,t,weights,snap=false){
  updateSpringWeather(dt,t,weights.spring);if(petalMesh.visible)petalMesh.material.opacity*=lerp(.22,1,petalAw);
  updateSummerMotes(dt,t,weights.summer);
 }
+let joySmoothX=0,joySmoothY=0,joySmoothMag=0;
 function tick(dt){
- state.time+=dt;const t=state.time;let dx=0,dz=0;const paused=mapDialog.open;
- if(!paused){dx=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft'));dz=+(keys.has('KeyS')||keys.has('ArrowDown'))-+(keys.has('KeyW')||keys.has('ArrowUp'));}
+ state.time+=dt;const t=state.time;let dx=0,dz=0;const paused=mapDialog.open||photoDialog.open;
+ const joyEase=1-Math.exp(-dt*18);
+ joySmoothX=lerp(joySmoothX,joyInput.active?joyInput.x:0,joyEase);
+ joySmoothY=lerp(joySmoothY,joyInput.active?joyInput.y:0,joyEase);
+ joySmoothMag=lerp(joySmoothMag,joyInput.active?joyInput.mag:0,joyEase);
+ if(!paused){
+  dx=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft'));
+  dz=+(keys.has('KeyS')||keys.has('ArrowDown'))-+(keys.has('KeyW')||keys.has('ArrowUp'));
+  if(!dx&&!dz&&joySmoothMag>.06){dx=joySmoothX;dz=joySmoothY;}
+ }
  const manual=dx!==0||dz!==0;let maxStep=Infinity;
  if(manual){clearRoute();const n=Math.hypot(dx,dz),c=Math.cos(state.yaw),s=Math.sin(state.yaw),lx=dx/n,lz=dz/n;dx=lx*c+lz*s;dz=-lx*s+lz*c;}
  else if(!paused&&state.path.length){const p=state.path[0],x=p.x-hero.position.x,z=p.z-hero.position.z,d=Math.hypot(x,z);if(d<.005){hero.position.x=p.x;hero.position.z=p.z;state.path.shift();if(!state.path.length)clearRoute();}else{dx=x/d;dz=z/d;maxStep=d;}}
- const running=keys.has('ShiftLeft')||keys.has('ShiftRight');
- const speed=(keys.has('ControlLeft')||keys.has('ControlRight'))?1.9:running?8.5:4.4;
+ const joyRun=joyInput.active&&joyInput.mag>=.82;
+ const running=keys.has('ShiftLeft')||keys.has('ShiftRight')||joyRun;
+ const joyCurve=Math.pow(clamp((joySmoothMag-.07)/.75,0,1),1.28);
+ const speed=(keys.has('ControlLeft')||keys.has('ControlRight'))?1.9:running?8.5:joySmoothMag>.06?lerp(1.65,4.6,joyCurve):4.4;
+ if(targetMarker.visible)targetMarker.scale.setScalar(1+Math.sin(t*5.2)*.08);
  let moved=0;if(dx||dz){const distance=Math.min(speed*dt,maxStep),mx=dx*distance,mz=dz*distance,x=hero.position.x,z=hero.position.z;let nx=x+mx,nz=z+mz;if(clearAt(nx,nz)){hero.position.x=nx;hero.position.z=nz;}else if(manual){if(clearAt(nx,z))hero.position.x=nx;if(clearAt(hero.position.x,nz))hero.position.z=nz;}else{clearRoute();}moved=Math.hypot(hero.position.x-x,hero.position.z-z);}
  state.walked+=moved;hero.position.y=heightAt(hero.position.x,hero.position.z);updateWorldWrap();const popSnap=Number.isNaN(popLastX)||Math.hypot(wrapDelta(hero.position.x-popLastX),wrapDelta(hero.position.z-popLastZ))>3.8;popLastX=hero.position.x;popLastZ=hero.position.z;const seasonWeights=getSeasonWeights(hero.position.x,hero.position.z);Object.assign(state.seasonWeights,seasonWeights);updateFlowers(dt,t,seasonWeights,popSnap);updateSpringFlowers(dt,t,seasonWeights,popSnap);updateAutumnLeaves(dt,t,seasonWeights);updatePlayer(dt,dx,dz,moved,running);
  for(const g of growables){
@@ -1185,12 +1331,13 @@ function tick(dt){
  if(mapDialog.open)drawMap();
 }
 updateCamera(1,true);tick(1/60);render();state.ready=true;$('loading').classList.add('done');canvas.focus({preventScroll:true});
+{const gp=$('guide-pill');if(gp){gp.textContent=matchMedia('(pointer:coarse),(max-width:700px)').matches?'左半屏推动摇杆漫步 · 右半屏旋转 · 双指缩放':'拖动环顾 · 点击地面或 WASD 漫步 · 右侧切换四季';gp.classList.add('show');setTimeout(()=>gp.classList.remove('show'),3800);}}
 let last=performance.now(),accumulator=0,frames=0,fps=0,fpsStart=last;
 function animate(now){requestAnimationFrame(animate);if(document.hidden){last=now;return;}accumulator+=Math.min((now-last)/1000,.08);last=now;while(accumulator>=STEP){tick(STEP);accumulator-=STEP;}render();frames++;if(now-fpsStart>1000){fps=frames*1000/(now-fpsStart);frames=0;fpsStart=now;}}
 requestAnimationFrame(animate);
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.getDrawingBufferSize(renderSize);frameTarget.setSize(renderSize.x,renderSize.y);});
 document.addEventListener('visibilitychange',()=>{keys.clear();if(audioCtx){if(document.hidden)audioCtx.suspend();else if(state.music)audioCtx.resume().then(()=>nextNote=audioCtx.currentTime+.05);}});
-window.__papertrails={WORLD,WORLD_SCALE:S,state,scene,camera,renderer,hero,playerRig,playerParts,playerTextures,ground,groundTiles,panorama,sun,hemi,fill,groundSeasonUniforms,cutouts,growables,glows,textures,autumnTextures,roadX,roadDistance,bridges,heightAt,getTerrainHeight,isLake,isIcePond,autumnFactor,getSeasonWeights,autumnTrees:autumnTreeRecords,springTrees:springTreeRecords,grove:{trees:groveTrees,carpets:groveCarpets,center:{x:-19*S,z:19*S}},springFlowerInstances,springFlowerBatches,springFlowerPatchCenters,springFlowerZones,springFlowerOpen,discoveredSpringZones,discoveredSummerZones,summerPlaced,weather:{rain,splashes:splashMesh,petals:petalMesh,snow},harvestGroups,harvestProps,farmers,farmerTextures,snow,clearAt,route,setRoute,teleport,toggleNight,toggleMap,cycleView,tick,keys,render,wrap,wrapDelta,worldProps,penBounds,wanderers,birds,summerBirds,winterCarriages,butterflies,springButterflies,autumnRabbits,dogs,animalTextures,animalRigManifest,lifeGrowers,obstacles,dynamicObstacles,flowerInstances,flowerBatches,autumnLeaves,leafMesh,seasonalCutouts,seasonalProps,leafPiles,harvestFields,pumpkins,wheatStacks,mushrooms,pinecones,smokes,getStats:()=>({fps,sceneDrawCalls:sceneDrawCalls,postDrawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,position:hero.position.toArray(),assets:names.length,cutouts:cutouts.length,view:state.view,night:state.night,growth:{...state.growth},sleigh:{...state.sleigh},player:{...state.player,height:playerHeight},music:state.music,audioState:audioCtx?.state,pathLength:state.path.length,animals:wanderers.length+dogs.length,wanderers:wanderers.length,dogs:dogs.length,birds:birds.length,butterflies:butterflies.length+springButterflies.filter(b=>b.group.visible).length,worldProps:worldProps.length,season:state.season,seasonWeights:{...state.seasonWeights},skyAutumnBlend:panoramaUniforms.autumnMix.value,skySpringBlend:panoramaUniforms.springMix.value,autumnTrees:autumnTreeRecords.length,springTrees:springTreeRecords.length,groveTrees:groveTrees.length,groveCarpets:groveCarpets.length,springFlowers:springFlowerInstances.length,springFlowerTypes:springFlowerBatches.length,harvestProps:harvestProps.length,harvestGroups:harvestGroups.length,farmers:farmers.length,farmerFrames:Object.fromEntries(Object.entries(farmerTextures).map(([kind,frames])=>[kind,frames.length])),leafCount:leafMesh.count,snowCount:snowGeo.drawRange.count,rainCount:rainGeo.drawRange.count/2,splashCount:splashMesh.count,petalCount:petalMesh.count,visibleBirds:birds.filter(b=>b.group.visible).length+summerBirds.filter(b=>b.group.visible).length,visibleButterflies:butterflies.filter(b=>b.group.visible).length+springButterflies.filter(b=>b.group.visible).length,visibleWanderers:wanderers.filter(w=>w.group.visible).length,visibleDogs:dogs.filter(d=>d.group.visible).length,visibleFarmers:farmers.filter(f=>f.group.visible).length,visibleSmoke:smokes.filter(s=>s.s.visible).length,animalCounts:Object.fromEntries(['horse','cow','sheep','chicken','duck','goose','cat','fox','squirrel','dog'].map(kind=>[kind,wanderers.filter(w=>w.kind===kind).length+(kind==='dog'?dogs.length:0)])),leafPiles:leafPiles.length,harvestFields:harvestFields.length,pumpkins:pumpkins.length,wheatStacks:wheatStacks.length,mushrooms:mushrooms.length,pinecones:pinecones.length,visibleSeasonalCutouts:seasonalCutouts.filter(m=>m.visible).length,visibleSeasonalProps:seasonalProps.filter(p=>p.group.visible).length}),project:(x,z)=>{x=unwrapNear(x,hero.position.x);z=unwrapNear(z,hero.position.z);const p=new THREE.Vector3(x,heightAt(x,z),z).project(camera);return {x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight};}};
+window.__papertrails={WORLD,WORLD_SCALE:S,state,scene,camera,renderer,hero,playerRig,playerParts,playerTextures,ground,groundTiles,panorama,sun,hemi,fill,groundSeasonUniforms,cutouts,growables,glows,textures,autumnTextures,roadX,roadDistance,bridges,heightAt,getTerrainHeight,isLake,isIcePond,autumnFactor,getSeasonWeights,autumnTrees:autumnTreeRecords,springTrees:springTreeRecords,grove:{trees:groveTrees,carpets:groveCarpets,center:{x:-19*S,z:19*S}},springFlowerInstances,springFlowerBatches,springFlowerPatchCenters,springFlowerZones,springFlowerOpen,discoveredSpringZones,discoveredSummerZones,summerPlaced,weather:{rain,splashes:splashMesh,petals:petalMesh,snow},harvestGroups,harvestProps,farmers,farmerTextures,snow,clearAt,route,setRoute,teleport,jumpSeason,toggleNight,toggleMap,openPhotoCard,capturePostcard,joyInput,setJoystick,resetJoystick,cycleView,tick,keys,render,wrap,wrapDelta,worldProps,penBounds,wanderers,birds,summerBirds,winterCarriages,butterflies,springButterflies,autumnRabbits,dogs,animalTextures,animalRigManifest,lifeGrowers,obstacles,dynamicObstacles,flowerInstances,flowerBatches,autumnLeaves,leafMesh,seasonalCutouts,seasonalProps,leafPiles,harvestFields,pumpkins,wheatStacks,mushrooms,pinecones,smokes,getStats:()=>({fps,sceneDrawCalls:sceneDrawCalls,postDrawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,position:hero.position.toArray(),assets:names.length,cutouts:cutouts.length,view:state.view,night:state.night,growth:{...state.growth},sleigh:{...state.sleigh},player:{...state.player,height:playerHeight},music:state.music,audioState:audioCtx?.state,pathLength:state.path.length,animals:wanderers.length+dogs.length,wanderers:wanderers.length,dogs:dogs.length,birds:birds.length,butterflies:butterflies.length+springButterflies.filter(b=>b.group.visible).length,worldProps:worldProps.length,season:state.season,seasonWeights:{...state.seasonWeights},skyAutumnBlend:panoramaUniforms.autumnMix.value,skySpringBlend:panoramaUniforms.springMix.value,autumnTrees:autumnTreeRecords.length,springTrees:springTreeRecords.length,groveTrees:groveTrees.length,groveCarpets:groveCarpets.length,springFlowers:springFlowerInstances.length,springFlowerTypes:springFlowerBatches.length,harvestProps:harvestProps.length,harvestGroups:harvestGroups.length,farmers:farmers.length,farmerFrames:Object.fromEntries(Object.entries(farmerTextures).map(([kind,frames])=>[kind,frames.length])),leafCount:leafMesh.count,snowCount:snowGeo.drawRange.count,rainCount:rainGeo.drawRange.count/2,splashCount:splashMesh.count,petalCount:petalMesh.count,visibleBirds:birds.filter(b=>b.group.visible).length+summerBirds.filter(b=>b.group.visible).length,visibleButterflies:butterflies.filter(b=>b.group.visible).length+springButterflies.filter(b=>b.group.visible).length,visibleWanderers:wanderers.filter(w=>w.group.visible).length,visibleDogs:dogs.filter(d=>d.group.visible).length,visibleFarmers:farmers.filter(f=>f.group.visible).length,visibleSmoke:smokes.filter(s=>s.s.visible).length,animalCounts:Object.fromEntries(['horse','cow','sheep','chicken','duck','goose','cat','fox','squirrel','dog'].map(kind=>[kind,wanderers.filter(w=>w.kind===kind).length+(kind==='dog'?dogs.length:0)])),leafPiles:leafPiles.length,harvestFields:harvestFields.length,pumpkins:pumpkins.length,wheatStacks:wheatStacks.length,mushrooms:mushrooms.length,pinecones:pinecones.length,visibleSeasonalCutouts:seasonalCutouts.filter(m=>m.visible).length,visibleSeasonalProps:seasonalProps.filter(p=>p.group.visible).length}),project:(x,z)=>{x=unwrapNear(x,hero.position.x);z=unwrapNear(z,hero.position.z);const p=new THREE.Vector3(x,heightAt(x,z),z).project(camera);return {x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight};}};
 }
 boot().catch(error=>{console.error(error);const msg=error?.message||error?.type||'网络请求超时，请刷新重试';$('load-status').textContent=`加载失败：${msg}。请检查网络后刷新重试。`;$('load-status').style.maxWidth='80vw';$('load-progress').style.background='#a04a36';});
 </script>

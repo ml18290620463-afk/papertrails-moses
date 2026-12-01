@@ -423,6 +423,30 @@ with sync_playwright() as p:
       return {t0,t1,advanced:t1>t0+.4,waterPx,shorePx,icePx,eddyPx,key:a.ground.material.customProgramCacheKey()};
     }''')
     check('Flowing water shader animates streams, shorelines, bridge eddies and winter ice without altering walkability', water_flow['advanced'] and water_flow['waterPx']>4000 and water_flow['shorePx']>500 and water_flow['icePx']>400 and water_flow['eddyPx']>200 and water_flow['key']=='paper-season-ground-v4', water_flow)
+    xhs_ux = page.evaluate('''() => {
+      const a=__papertrails,S=a.WORLD_SCALE;
+      a.teleport(14*S,4.5*S);a.state.yaw=0;a.keys.clear();
+      const sx0=a.hero.position.x,sz0=a.hero.position.z;
+      a.setJoystick(0.28,0,true);
+      for(let i=0;i<30;i++)a.tick(1/60);
+      const slowMoved=Math.hypot(a.hero.position.x-sx0,a.hero.position.z-sz0),slowRunning=a.state.player.running;
+      a.resetJoystick();for(let i=0;i<30;i++)a.tick(1/60);
+      a.teleport(14*S,4.5*S);a.state.yaw=0;
+      const x0=a.hero.position.x,z0=a.hero.position.z;
+      a.setJoystick(0.95,0,true);
+      for(let i=0;i<30;i++)a.tick(1/60);
+      const joyMoved=Math.hypot(a.hero.position.x-x0,a.hero.position.z-z0),joyRunning=a.state.player.running;
+      a.resetJoystick();for(let i=0;i<30;i++)a.tick(1/60);
+      document.getElementById('btn-hide-ui').click();
+      const pureOn=document.body.classList.contains('pure-mode');
+      document.getElementById('pure-exit').click();
+      const pureOff=!document.body.classList.contains('pure-mode');
+      const seasons={};
+      for(const s of ['spring','summer','autumn','winter']){a.jumpSeason(s);for(let i=0;i<60;i++)a.tick(1/60);seasons[s]=a.state.season;}
+      const card=a.capturePostcard();
+      return {joyVisible:getComputedStyle(document.getElementById('joystick')).display!=='none',noJournal:!document.getElementById('btn-journal')&&!document.getElementById('journal-dialog'),slowMoved,slowRunning,joyMoved,joyRunning,pureOn,pureOff,seasons,cardOk:card.startsWith('data:image/png;base64,')&&card.length>15000};
+    }''')
+    check('Mobile 360 virtual joystick, four-season quick dock, pure mode and 3:4 postcard export work cleanly without journal bloat', xhs_ux['joyVisible'] and xhs_ux['noJournal'] and 0.6<xhs_ux['slowMoved']<2.2 and not xhs_ux['slowRunning'] and xhs_ux['joyMoved']>xhs_ux['slowMoved']*1.8 and xhs_ux['joyRunning'] and xhs_ux['pureOn'] and xhs_ux['pureOff'] and xhs_ux['seasons']=={'spring':'spring','summer':'summer','autumn':'autumn','winter':'winter'} and xhs_ux['cardOk'], xhs_ux)
     check('No browser JavaScript or shader errors', not errors, errors)
     check('No missing or failed network assets', not failed_requests, failed_requests)
     report = {'checks': checks, 'errors': errors, 'failed_requests': failed_requests, 'final': page.evaluate('__papertrails.getStats()')}
