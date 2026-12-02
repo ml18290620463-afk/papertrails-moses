@@ -463,6 +463,53 @@ with sync_playwright() as p:
       return {...onState,offMusic:a.state.music,offBridgePaused:bridge.paused,offBtnText:document.querySelector('#btn-music span')?.textContent};
     }''')
     check('Mobile audio bridge, gesture unlock, warm music-box label and WAV fallback are valid', mobile_audio['music'] and mobile_audio['audioState']=='running' and mobile_audio['btnText']=='♪ 音乐' and mobile_audio['bridgeWav'] and mobile_audio['playsInline'] and mobile_audio['fbWav'] and (not mobile_audio['offMusic']) and mobile_audio['offBridgePaused'] and mobile_audio['offBtnText']=='音乐', mobile_audio)
+    fast_boot = page.evaluate('''() => {
+      const a=__papertrails,res=performance.getEntriesByType('resource').map(r=>r.name);
+      const pngReqs=res.filter(u=>u.endsWith('.png')).length,packReqs=res.filter(u=>u.includes('pack_')).length;
+      const allHydrated=Object.values(a.textures).every(t=>t.userData?.ready!==false&&(t.image?.width||0)>4);
+      return {usedPackedBoot:a.usedPackedBoot,totalRes:res.length,pngReqs,packReqs,allHydrated,boundsCount:Object.keys(a.packManifest?.bounds||{}).length};
+    }''')
+    check('Two-stage WebP binary packs and precomputed alpha bounds eliminate 197-request PNG waterfall', fast_boot['usedPackedBoot'] and fast_boot['pngReqs']==0 and fast_boot['packReqs']==4 and fast_boot['totalRes']<=10 and fast_boot['allHydrated'] and fast_boot['boundsCount']>=60, fast_boot)
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    splash_desk = page.evaluate('''() => {
+      document.querySelectorAll('body > :not(canvas)').forEach(e=>e.style.visibility='');
+      const a=__papertrails;a.openSplashCover();
+      const c0=a.camera.position.clone();
+      for(let i=0;i<60;i++)a.tick(1/60);
+      a.render();
+      const camCruise=a.camera.position.distanceTo(c0);
+      const txt=document.documentElement.innerText;
+      return {
+        title:document.title,
+        h2:document.querySelector('#loading h2')?.textContent,
+        sub:document.querySelector('#loading .splash-sub')?.textContent,
+        btn:document.getElementById('btn-enter')?.textContent,
+        splashActive:a.state.splash&&!document.getElementById('loading').classList.contains('done'),
+        season:a.state.season,
+        camCruise,
+        seasonControls:document.querySelectorAll('[data-season],#season-dock').length,
+        hasBanned:/摩西|moses|grandma|四时纸境/i.test(txt+' '+document.title)
+      };
+    }''')
+    page.screenshot(path=str(PREVIEWS / '00-splash-desktop.png'))
+    page.set_viewport_size({'width': 390, 'height': 844})
+    splash_mob = page.evaluate('''() => {
+      const a=__papertrails;a.openSplashCover();for(let i=0;i<30;i++)a.tick(1/60);a.render();
+      const fr=document.querySelector('.splash-frame').getBoundingClientRect(),bt=document.getElementById('btn-enter').getBoundingClientRect();
+      return {frameIn:fr.left>=14&&fr.right<=376&&fr.top>=14&&fr.bottom<=830,btnIn:bt.left>40&&bt.right<350&&bt.bottom<820};
+    }''')
+    page.screenshot(path=str(PREVIEWS / '00-splash-mobile.png'))
+    page.locator('#btn-enter').click()
+    enter_anim = page.evaluate('''() => {
+      const a=__papertrails;
+      const nearBarn=a.cutouts.find(m=>m.name==='farmstead_01');
+      const startPop=nearBarn?.userData.__popU??1,startCamDist=a.camera.position.distanceTo(a.hero.position);
+      for(let i=0;i<90;i++)a.tick(1/60);
+      a.render();
+      const endPop=nearBarn?.userData.__popU??0,endCamDist=a.camera.position.distanceTo(a.hero.position);
+      return {splashDone:!a.state.splash&&document.getElementById('loading').classList.contains('done'),season:a.state.season,startPop,endPop,startCamDist,endCamDist};
+    }''')
+    check('Minimalist Autumn splash cover ("纸境漫游" / "走进画里") removes season controls and Moses copy, cruises Autumn valley, and unfolds pop-up book on enter', splash_desk['title']=='纸境漫游' and splash_desk['h2']=='纸境漫游' and splash_desk['sub']=='走进一幅会呼吸的秋日油画' and splash_desk['btn']=='走进画里' and splash_desk['splashActive'] and splash_desk['season']=='autumn' and splash_desk['camCruise']>0.15 and splash_desk['seasonControls']==0 and (not splash_desk['hasBanned']) and splash_mob['frameIn'] and splash_mob['btnIn'] and enter_anim['splashDone'] and enter_anim['season']=='autumn' and enter_anim['startPop']<0.25 and enter_anim['endPop']>0.98 and enter_anim['endCamDist']<enter_anim['startCamDist'], {'desktop':splash_desk,'mobile':splash_mob,'enter':enter_anim})
     check('No browser JavaScript or shader errors', not errors, errors)
     check('No missing or failed network assets', not failed_requests, failed_requests)
     report = {'checks': checks, 'errors': errors, 'failed_requests': failed_requests, 'final': page.evaluate('__papertrails.getStats()')}

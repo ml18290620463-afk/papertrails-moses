@@ -4,10 +4,10 @@
       "name": "All 197 season, cottage, manor, farmstead, carriage, mushroom, horse, rabbit, grove, animal and articulated-part textures loaded",
       "passed": true,
       "detail": {
-        "fps": 2.725290697674416,
-        "sceneDrawCalls": 365,
-        "postDrawCalls": 366,
-        "triangles": 243791,
+        "fps": 2.6881720430107525,
+        "sceneDrawCalls": 377,
+        "postDrawCalls": 378,
+        "triangles": 243815,
         "position": [
           -22.400000000000002,
           0.3562445233939682,
@@ -18,7 +18,7 @@
         "view": 0,
         "night": 0,
         "growth": {
-          "grown": 7,
+          "grown": 13,
           "total": 125
         },
         "sleigh": {
@@ -99,7 +99,7 @@
         "wheatStacks": 18,
         "mushrooms": 24,
         "pinecones": 20,
-        "visibleSeasonalCutouts": 66,
+        "visibleSeasonalCutouts": 72,
         "visibleSeasonalProps": 110
       }
     },
@@ -191,12 +191,12 @@
         "standard": true,
         "shadows": true,
         "textures": [
-          "3b489f31-20ad-47e4-900b-a9bb16f46b46",
-          "24f863b4-bd9c-479c-ac57-ede088f1997d",
-          "62db8196-1d4d-4c6f-a365-3c87de13d746",
-          "43ac56d6-93da-40c1-92bb-c2b5512110d7",
-          "79804936-4a3f-4bab-9785-d23067af7631",
-          "e5b93fa6-4a7f-4537-8d83-446aafd0c0da"
+          "40a18a38-47b5-49d3-b306-bdd1de0063ad",
+          "17db82d7-7f5d-4543-a94b-51a5a86828d7",
+          "a7580bed-9cf6-498d-b71f-68bca6b1d4d3",
+          "bfc21c62-c295-48f3-99bd-fb3dfb56f2cf",
+          "b0a8fe24-aa5b-4799-a4fe-c9061fe8525d",
+          "bbe67c90-f1d5-4f1c-be9a-6d6b516b86e4"
         ],
         "uniqueTextures": 6
       }
@@ -236,7 +236,7 @@
       "detail": {
         "moved": 10,
         "flap": 1.999995658862955,
-        "height": 1.9154981595381102,
+        "height": 2.1040893996795598,
         "visible": 10
       }
     },
@@ -1326,7 +1326,7 @@
           "pitchfork": 3
         },
         "moved": [
-          3.499999999999797,
+          3.499999999999791,
           2.8000000000006438,
           0
         ],
@@ -1337,14 +1337,14 @@
             "1"
           ],
           "corn": [
-            "2",
-            "3",
             "4",
-            "1"
+            "1",
+            "2",
+            "3"
           ],
           "pitchfork": [
-            "2",
             "3",
+            "2",
             "1"
           ]
         },
@@ -1356,8 +1356,8 @@
             "walk"
           ],
           "pitchfork": [
-            "lift",
             "rest",
+            "lift",
             "bend"
           ]
         },
@@ -2162,11 +2162,11 @@
           "smoke": 0,
           "dogCutouts": 0
         },
-        "budScale": 2.0264628874978627,
-        "lushScale": 3.611164671851152,
+        "budScale": 2.02646300739337,
+        "lushScale": 3.611164592957515,
         "recoil": 0.40099999999999997,
         "matrixChanged": true,
-        "rainRadius": 24.912930116043842,
+        "rainRadius": 24.960858302941304,
         "rainFollows": true,
         "snowSizes": 780,
         "weatherApi": true
@@ -2262,11 +2262,11 @@
           "smoke": 0,
           "dogCutouts": 0
         },
-        "budScale": 2.0264628874978627,
-        "lushScale": 3.611164671851152,
+        "budScale": 2.02646300739337,
+        "lushScale": 3.611164592957515,
         "recoil": 0.40099999999999997,
         "matrixChanged": true,
-        "rainRadius": 24.912930116043842,
+        "rainRadius": 24.960858302941304,
         "rainFollows": true,
         "snowSizes": 780,
         "weatherApi": true
@@ -2358,7 +2358,7 @@
           "squirrel": [
             {
               "name": "tail",
-              "pixels": 86831,
+              "pixels": 86833,
               "max": 255,
               "width": 640,
               "height": 680,
@@ -2740,9 +2740,9 @@
       "detail": {
         "fox": {
           "visible": 3,
-          "leg": 0.8445638151426668,
+          "leg": 0.8453844550556955,
           "head": 0.069999876014019,
-          "tail": 0.5599684957605504,
+          "tail": 0.5599685590092671,
           "body": 0.035999870019218505,
           "arm": 0,
           "actions": [
@@ -2754,10 +2754,10 @@
         "squirrel": {
           "visible": 4,
           "leg": 0.5798242919966887,
-          "head": 0.06999986367581823,
-          "tail": 0.5599652525858345,
+          "head": 0.06999989713792325,
+          "tail": 0.559965536968783,
           "body": 0.03599629650203884,
-          "arm": 0.23214647882971037,
+          "arm": 0.23214647152059845,
           "actions": [
             "walk",
             "rest"
@@ -2766,14 +2766,14 @@
         },
         "dog": {
           "visible": 2,
-          "leg": 1.0541508994589073,
-          "head": 0.10329810595121056,
-          "tail": 1.0399835720387576,
-          "body": 0.03199972077826491,
+          "leg": 1.058622530546352,
+          "head": 0.10372292144275111,
+          "tail": 1.0399201645383074,
+          "body": 0.031999889533126186,
           "arm": 0,
           "actions": [
-            "rest",
             "walk",
+            "rest",
             "run"
           ],
           "finite": true
@@ -2792,9 +2792,9 @@
       "detail": {
         "fox": {
           "visible": 3,
-          "leg": 0.8445638151426668,
+          "leg": 0.8453844550556955,
           "head": 0.069999876014019,
-          "tail": 0.5599684957605504,
+          "tail": 0.5599685590092671,
           "body": 0.035999870019218505,
           "arm": 0,
           "actions": [
@@ -2806,10 +2806,10 @@
         "squirrel": {
           "visible": 4,
           "leg": 0.5798242919966887,
-          "head": 0.06999986367581823,
-          "tail": 0.5599652525858345,
+          "head": 0.06999989713792325,
+          "tail": 0.559965536968783,
           "body": 0.03599629650203884,
-          "arm": 0.23214647882971037,
+          "arm": 0.23214647152059845,
           "actions": [
             "walk",
             "rest"
@@ -2818,14 +2818,14 @@
         },
         "dog": {
           "visible": 2,
-          "leg": 1.0541508994589073,
-          "head": 0.10329810595121056,
-          "tail": 1.0399835720387576,
-          "body": 0.03199972077826491,
+          "leg": 1.058622530546352,
+          "head": 0.10372292144275111,
+          "tail": 1.0399201645383074,
+          "body": 0.031999889533126186,
           "arm": 0,
           "actions": [
-            "rest",
             "walk",
+            "rest",
             "run"
           ],
           "finite": true
@@ -2957,7 +2957,7 @@
           "squirrel": 4
         },
         "inside": true,
-        "moved": 22,
+        "moved": 20,
         "visible": 38,
         "props": 143
       }
@@ -2986,31 +2986,31 @@
       "detail": [
         {
           "visible": true,
-          "scale": 0.9926232207186917
+          "scale": 1.0077541075262173
         },
         {
           "visible": true,
-          "scale": 1.0062600424952777
+          "scale": 0.9920027476167708
         },
         {
           "visible": true,
-          "scale": 1.0003991715194915
+          "scale": 0.994871852059132
         },
         {
           "visible": true,
-          "scale": 1.0029416434576512
+          "scale": 1.0021289702474836
         },
         {
           "visible": true,
-          "scale": 0.9939578220617723
+          "scale": 1.0079810629352806
         },
         {
           "visible": true,
-          "scale": 0.9954794726397866
+          "scale": 1.0075827987572508
         },
         {
           "visible": true,
-          "scale": 0.9920192514918525
+          "scale": 1.0067069239412818
         }
       ]
     },
@@ -3040,15 +3040,15 @@
           "stretch"
         ],
         "frames": [
-          "horse:2",
           "horse:3",
+          "horse:2",
           "cow:2",
           "cow:3",
           "sheep:1",
           "sheep:3",
+          "chicken:2",
           "chicken:3",
           "chicken:1",
-          "chicken:2",
           "goose:2",
           "goose:1",
           "horse:1",
@@ -3056,10 +3056,10 @@
           "sheep:2"
         ],
         "bounce": 0.044999962167319905,
-        "breath": 1.9999948528008404,
-        "head": 0.5349999986134454,
-        "tail": 0.6459761745732208,
-        "squash": 0.100930452559161
+        "breath": 1.9999944759489767,
+        "head": 0.5349999990533544,
+        "tail": 0.7599562291713109,
+        "squash": 0.10026201449468375
       }
     },
     {
@@ -3067,14 +3067,14 @@
       "passed": true,
       "detail": {
         "count": 3,
-        "bank": 0.15999993156643488,
+        "bank": 0.15999999105245782,
         "flap": 2,
         "frames": [
-          "pigeon:2",
-          "wild_goose:2",
           "pigeon:3",
           "wild_goose:3",
-          "wild_goose:1"
+          "pigeon:2",
+          "wild_goose:1",
+          "wild_goose:2"
         ]
       }
     },
@@ -3185,9 +3185,9 @@
       "name": "WASD and Shift/Ctrl speeds",
       "passed": true,
       "detail": {
-        "normal": 2.8599999999999968,
+        "normal": 2.93333333333333,
         "run": 5.666666666666664,
-        "slow": 1.2349999999999852
+        "slow": 1.2666666666666515
       }
     },
     {
@@ -3231,7 +3231,7 @@
         "ok": true,
         "bridgeClear": true,
         "x": -36,
-        "z": 46.39999999999998,
+        "z": 46.400000000000034,
         "S": 1.6,
         "left": 0
       }
@@ -3241,8 +3241,8 @@
       "passed": true,
       "detail": {
         "ok": true,
-        "x": -44.80000000000001,
-        "z": 57.60000000000002,
+        "x": -44.80000000000002,
+        "z": 57.60000000000001,
         "S": 1.6,
         "left": 0
       }
@@ -3315,7 +3315,7 @@
     {
       "name": "Night changes smoothly, not instantly",
       "passed": true,
-      "detail": 0.4511883639059739
+      "detail": 0.4428941381878264
     },
     {
       "name": "All farm windows light up",
@@ -3357,14 +3357,14 @@
       "passed": true,
       "detail": {
         "before": [
-          9.599999999999994,
+          9.599999999999987,
           -0.05,
-          75.20000000000002
+          75.20000000000003
         ],
         "after": [
-          9.599999999999994,
+          9.600000000000016,
           -0.05,
-          -68.79999999999998
+          -68.79999999999997
         ],
         "phase": "done",
         "progress": 1,
@@ -3389,20 +3389,20 @@
         "count": 2,
         "visible": 2,
         "moved": [
-          0.828432282763378,
-          3.3760465532758293
+          2.3626767285077093,
+          0.8717955498107044
         ],
         "frames": [
           "rigged"
         ],
         "actions": [
-          "rest",
           "walk",
+          "rest",
           "run"
         ],
         "z": [
-          21.776648285108013,
-          43.62342671338585
+          23.150306335246544,
+          44.01403972773373
         ]
       }
     },
@@ -3433,7 +3433,7 @@
       "passed": true,
       "detail": {
         "heroInFrame": true,
-        "pitch": 37.88154337997481
+        "pitch": 37.88154320613015
       }
     },
     {
@@ -3465,8 +3465,8 @@
       "name": "Flowing water shader animates streams, shorelines, bridge eddies and winter ice without altering walkability",
       "passed": true,
       "detail": {
-        "t0": 365.799999999996,
-        "t1": 366.2999999999955,
+        "t0": 367.76666666666085,
+        "t1": 368.2666666666604,
         "advanced": true,
         "waterPx": 11360,
         "shorePx": 5111,
@@ -3500,10 +3500,10 @@
       "name": "Pop-up book view keeps fog pushed well behind the camera-to-valley viewing zone",
       "passed": true,
       "detail": {
-        "camDist": 99.63986857604709,
-        "fogNear": 201.67110194178082,
-        "fogFar": 410.67079541719875,
-        "clearMargin": 102.03123336573373
+        "camDist": 99.01149896462094,
+        "fogNear": 200.89451251803013,
+        "fogFar": 409.453261151149,
+        "clearMargin": 101.88301355340919
       }
     },
     {
@@ -3522,6 +3522,47 @@
       }
     },
     {
+      "name": "Two-stage WebP binary packs and precomputed alpha bounds eliminate 197-request PNG waterfall",
+      "passed": true,
+      "detail": {
+        "usedPackedBoot": true,
+        "totalRes": 5,
+        "pngReqs": 0,
+        "packReqs": 4,
+        "allHydrated": true,
+        "boundsCount": 64
+      }
+    },
+    {
+      "name": "Minimalist Autumn splash cover (\"纸境漫游\" / \"走进画里\") removes season controls and Moses copy, cruises Autumn valley, and unfolds pop-up book on enter",
+      "passed": true,
+      "detail": {
+        "desktop": {
+          "title": "纸境漫游",
+          "h2": "纸境漫游",
+          "sub": "走进一幅会呼吸的秋日油画",
+          "btn": "走进画里",
+          "splashActive": true,
+          "season": "autumn",
+          "camCruise": 0.16888974668180382,
+          "seasonControls": 0,
+          "hasBanned": false
+        },
+        "mobile": {
+          "frameIn": true,
+          "btnIn": true
+        },
+        "enter": {
+          "splashDone": true,
+          "season": "autumn",
+          "startPop": 0.03,
+          "endPop": 1,
+          "startCamDist": 124.09916651700782,
+          "endCamDist": 100.99828183054558
+        }
+      }
+    },
+    {
       "name": "No browser JavaScript or shader errors",
       "passed": true,
       "detail": []
@@ -3535,14 +3576,14 @@
   "errors": [],
   "failed_requests": [],
   "final": {
-    "fps": 6.176652254478136,
-    "sceneDrawCalls": 406,
-    "postDrawCalls": 407,
-    "triangles": 136493,
+    "fps": 6.000342876735634,
+    "sceneDrawCalls": 807,
+    "postDrawCalls": 808,
+    "triangles": 306910,
     "position": [
-      31.99999999999998,
-      -0.4168858061864502,
-      104
+      -22.400000000000002,
+      0.3562445233939682,
+      -40
     ],
     "assets": 197,
     "cutouts": 395,
@@ -3562,11 +3603,11 @@
       "flipX": 1,
       "moving": false,
       "running": false,
-      "bounce": 3.6825017110989815e-31,
+      "bounce": 4.642920410962585e-59,
       "heading": -4.712388651975579,
-      "gait": 339.36590536231745,
-      "motion": 1.312554901432753e-28,
-      "runBlend": 3.1446446144757477e-22,
+      "gait": 339.13357202898425,
+      "motion": 7.744192759270149e-57,
+      "runBlend": 2.1169742665880585e-43,
       "height": 2.15
     },
     "music": false,
@@ -3578,14 +3619,14 @@
     "birds": 3,
     "butterflies": 10,
     "worldProps": 143,
-    "season": "winter",
+    "season": "autumn",
     "seasonWeights": {
       "spring": 0,
       "summer": 0,
-      "autumn": 0,
-      "winter": 1
+      "autumn": 1,
+      "winter": 0
     },
-    "skyAutumnBlend": 0,
+    "skyAutumnBlend": 1,
     "skySpringBlend": 0,
     "autumnTrees": 28,
     "springTrees": 28,
@@ -3601,16 +3642,16 @@
       "corn": 4,
       "pitchfork": 3
     },
-    "leafCount": 0,
-    "snowCount": 780,
+    "leafCount": 90,
+    "snowCount": 0,
     "rainCount": 0,
     "splashCount": 0,
     "petalCount": 0,
-    "visibleBirds": 0,
-    "visibleButterflies": 0,
-    "visibleWanderers": 4,
+    "visibleBirds": 3,
+    "visibleButterflies": 10,
+    "visibleWanderers": 0,
     "visibleDogs": 2,
-    "visibleFarmers": 0,
+    "visibleFarmers": 3,
     "visibleSmoke": 0,
     "animalCounts": {
       "horse": 3,
@@ -3630,7 +3671,7 @@
     "wheatStacks": 18,
     "mushrooms": 24,
     "pinecones": 20,
-    "visibleSeasonalCutouts": 88,
-    "visibleSeasonalProps": 0
+    "visibleSeasonalCutouts": 79,
+    "visibleSeasonalProps": 110
   }
 }
