@@ -447,6 +447,22 @@ with sync_playwright() as p:
       return {joyVisible:getComputedStyle(document.getElementById('joystick')).display!=='none',noJournal:!document.getElementById('btn-journal')&&!document.getElementById('journal-dialog'),slowMoved,slowRunning,joyMoved,joyRunning,pureOn,pureOff,seasons,cardOk:card.startsWith('data:image/png;base64,')&&card.length>15000};
     }''')
     check('Mobile 360 virtual joystick, four-season quick dock, pure mode and 3:4 postcard export work cleanly without journal bloat', xhs_ux['joyVisible'] and xhs_ux['noJournal'] and 0.6<xhs_ux['slowMoved']<2.2 and not xhs_ux['slowRunning'] and xhs_ux['joyMoved']>xhs_ux['slowMoved']*1.8 and xhs_ux['joyRunning'] and xhs_ux['pureOn'] and xhs_ux['pureOff'] and xhs_ux['seasons']=={'spring':'spring','summer':'summer','autumn':'autumn','winter':'winter'} and xhs_ux['cardOk'], xhs_ux)
+    fog_clarity = page.evaluate('''() => {
+      const a=__papertrails;a.state.view=0;a.state.zoom=1;
+      for(let i=0;i<60;i++)a.tick(1/60);
+      const camDist=a.camera.position.distanceTo(a.hero.position);
+      return {camDist,fogNear:a.scene.fog.near,fogFar:a.scene.fog.far,clearMargin:a.scene.fog.near-camDist};
+    }''')
+    check('Pop-up book view keeps fog pushed well behind the camera-to-valley viewing zone', fog_clarity['clearMargin']>45 and fog_clarity['fogFar']>fog_clarity['fogNear']+100, fog_clarity)
+    mobile_audio = page.evaluate('''async () => {
+      const a=__papertrails,bridge=a.ensureMediaBridge(),fb=a.ensureFallbackMelody();
+      if(a.state.music)await a.toggleMusic();
+      await a.toggleMusic();
+      const onState={music:a.state.music,audioState:a.getStats().audioState,btnText:document.querySelector('#btn-music span')?.textContent,bridgeWav:bridge.src.startsWith('data:audio/wav;base64,'),playsInline:bridge.hasAttribute('playsinline'),fbWav:fb.src.startsWith('data:audio/wav;base64,')};
+      await a.toggleMusic();
+      return {...onState,offMusic:a.state.music,offBridgePaused:bridge.paused,offBtnText:document.querySelector('#btn-music span')?.textContent};
+    }''')
+    check('Mobile audio bridge, gesture unlock, warm music-box label and WAV fallback are valid', mobile_audio['music'] and mobile_audio['audioState']=='running' and mobile_audio['btnText']=='♪ 音乐' and mobile_audio['bridgeWav'] and mobile_audio['playsInline'] and mobile_audio['fbWav'] and (not mobile_audio['offMusic']) and mobile_audio['offBridgePaused'] and mobile_audio['offBtnText']=='音乐', mobile_audio)
     check('No browser JavaScript or shader errors', not errors, errors)
     check('No missing or failed network assets', not failed_requests, failed_requests)
     report = {'checks': checks, 'errors': errors, 'failed_requests': failed_requests, 'final': page.evaluate('__papertrails.getStats()')}

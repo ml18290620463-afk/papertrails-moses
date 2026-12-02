@@ -4,10 +4,10 @@
       "name": "All 197 season, cottage, manor, farmstead, carriage, mushroom, horse, rabbit, grove, animal and articulated-part textures loaded",
       "passed": true,
       "detail": {
-        "fps": 1.5383432043688965,
-        "sceneDrawCalls": 361,
-        "postDrawCalls": 362,
-        "triangles": 243783,
+        "fps": 2.725290697674416,
+        "sceneDrawCalls": 365,
+        "postDrawCalls": 366,
+        "triangles": 243791,
         "position": [
           -22.400000000000002,
           0.3562445233939682,
@@ -18,7 +18,7 @@
         "view": 0,
         "night": 0,
         "growth": {
-          "grown": 5,
+          "grown": 7,
           "total": 125
         },
         "sleigh": {
@@ -99,7 +99,7 @@
         "wheatStacks": 18,
         "mushrooms": 24,
         "pinecones": 20,
-        "visibleSeasonalCutouts": 64,
+        "visibleSeasonalCutouts": 66,
         "visibleSeasonalProps": 110
       }
     },
@@ -191,12 +191,12 @@
         "standard": true,
         "shadows": true,
         "textures": [
-          "38e93f43-01c8-4935-ad21-03ec0715803a",
-          "644ba02e-d837-4eff-ae8d-86d8e63976ec",
-          "4515c63f-3c70-4021-b777-dce51420c4fd",
-          "54430fcf-c1a6-4beb-9c72-b18276beb15b",
-          "6390f68b-bcd7-429f-981d-f3c7d7328aac",
-          "ba5a9f46-e2cc-4962-a842-3a68c48336e3"
+          "3b489f31-20ad-47e4-900b-a9bb16f46b46",
+          "24f863b4-bd9c-479c-ac57-ede088f1997d",
+          "62db8196-1d4d-4c6f-a365-3c87de13d746",
+          "43ac56d6-93da-40c1-92bb-c2b5512110d7",
+          "79804936-4a3f-4bab-9785-d23067af7631",
+          "e5b93fa6-4a7f-4537-8d83-446aafd0c0da"
         ],
         "uniqueTextures": 6
       }
@@ -236,7 +236,7 @@
       "detail": {
         "moved": 10,
         "flap": 1.999995658862955,
-        "height": 1.897132082198114,
+        "height": 1.9154981595381102,
         "visible": 10
       }
     },
@@ -1326,7 +1326,7 @@
           "pitchfork": 3
         },
         "moved": [
-          3.4999999999997984,
+          3.499999999999797,
           2.8000000000006438,
           0
         ],
@@ -1337,10 +1337,10 @@
             "1"
           ],
           "corn": [
-            "1",
             "2",
             "3",
-            "4"
+            "4",
+            "1"
           ],
           "pitchfork": [
             "2",
@@ -1400,8 +1400,8 @@
             0.8307698767709715,
             0.7156935005005721
           ],
-          "near": 52,
-          "far": 142,
+          "near": 159.60144712499772,
+          "far": 340.8497264247846,
           "autumnTint": 0,
           "springTint": 0,
           "winterTint": 0,
@@ -1444,8 +1444,8 @@
             0.623960391667596,
             0.4178850708380236
           ],
-          "near": 46,
-          "far": 130,
+          "near": 125.17901180664819,
+          "far": 279.5603151205925,
           "autumnTint": 1,
           "springTint": 0,
           "winterTint": 0,
@@ -1488,8 +1488,8 @@
             0.7835377915215659,
             0.8148465722120952
           ],
-          "near": 54,
-          "far": 146,
+          "near": 163.4980371970524,
+          "far": 350.82319391063305,
           "autumnTint": 0,
           "springTint": 0,
           "winterTint": 1,
@@ -1532,8 +1532,8 @@
             0.8307698767709715,
             0.775822218312646
           ],
-          "near": 50,
-          "far": 138,
+          "near": 150.99122574337306,
+          "far": 323.7574301908815,
           "autumnTint": 0,
           "springTint": 1,
           "winterTint": 0,
@@ -1576,8 +1576,8 @@
             0.8307698767709715,
             0.775822218312646
           ],
-          "near": 50,
-          "far": 138,
+          "near": 144.96639627042987,
+          "far": 314.3117229663519,
           "autumnTint": 0,
           "springTint": 1,
           "winterTint": 0,
@@ -1620,8 +1620,8 @@
             0.6786040433393097,
             0.5538155097849875
           ],
-          "near": 48.739418074074074,
-          "far": 135.47883614814813,
+          "near": 141.82075169233136,
+          "far": 309.4817207229112,
           "autumnTint": 0.6575727407407408,
           "springTint": 0,
           "winterTint": 0.34242725925925915,
@@ -1664,8 +1664,8 @@
             0.8074674754408753,
             0.7646116174529205
           ],
-          "near": 52.98671914259341,
-          "far": 143.97343828518683,
+          "near": 156.11689710841867,
+          "far": 337.2932027929555,
           "autumnTint": 0,
           "springTint": 0,
           "winterTint": 0.49335957129670427,
@@ -1708,8 +1708,8 @@
             0.7682794522923487,
             0.6867499653846412
           ],
-          "near": 50.729197683133435,
-          "far": 139.45839536626687,
+          "near": 116.8863264869591,
+          "far": 272.4933830296213,
           "autumnTint": 0.23637448322895002,
           "springTint": 0.2143433158146321,
           "winterTint": 0.28806560706820244,
@@ -1758,8 +1758,8 @@
             0.8307698767709715,
             0.7156935005005721
           ],
-          "near": 52,
-          "far": 142,
+          "near": 159.60144712499772,
+          "far": 340.8497264247846,
           "autumnTint": 0,
           "springTint": 0,
           "winterTint": 0,
@@ -1802,8 +1802,8 @@
             0.623960391667596,
             0.4178850708380236
           ],
-          "near": 46,
-          "far": 130,
+          "near": 125.17901180664819,
+          "far": 279.5603151205925,
           "autumnTint": 1,
           "springTint": 0,
           "winterTint": 0,
@@ -1846,8 +1846,8 @@
             0.7835377915215659,
             0.8148465722120952
           ],
-          "near": 54,
-          "far": 146,
+          "near": 163.4980371970524,
+          "far": 350.82319391063305,
           "autumnTint": 0,
           "springTint": 0,
           "winterTint": 1,
@@ -1890,8 +1890,8 @@
             0.8307698767709715,
             0.775822218312646
           ],
-          "near": 50,
-          "far": 138,
+          "near": 150.99122574337306,
+          "far": 323.7574301908815,
           "autumnTint": 0,
           "springTint": 1,
           "winterTint": 0,
@@ -1934,8 +1934,8 @@
             0.8307698767709715,
             0.775822218312646
           ],
-          "near": 50,
-          "far": 138,
+          "near": 144.96639627042987,
+          "far": 314.3117229663519,
           "autumnTint": 0,
           "springTint": 1,
           "winterTint": 0,
@@ -1978,8 +1978,8 @@
             0.6786040433393097,
             0.5538155097849875
           ],
-          "near": 48.739418074074074,
-          "far": 135.47883614814813,
+          "near": 141.82075169233136,
+          "far": 309.4817207229112,
           "autumnTint": 0.6575727407407408,
           "springTint": 0,
           "winterTint": 0.34242725925925915,
@@ -2022,8 +2022,8 @@
             0.8074674754408753,
             0.7646116174529205
           ],
-          "near": 52.98671914259341,
-          "far": 143.97343828518683,
+          "near": 156.11689710841867,
+          "far": 337.2932027929555,
           "autumnTint": 0,
           "springTint": 0,
           "winterTint": 0.49335957129670427,
@@ -2066,8 +2066,8 @@
             0.7682794522923487,
             0.6867499653846412
           ],
-          "near": 50.729197683133435,
-          "far": 139.45839536626687,
+          "near": 116.8863264869591,
+          "far": 272.4933830296213,
           "autumnTint": 0.23637448322895002,
           "springTint": 0.2143433158146321,
           "winterTint": 0.28806560706820244,
@@ -2162,11 +2162,11 @@
           "smoke": 0,
           "dogCutouts": 0
         },
-        "budScale": 2.0264629393649773,
-        "lushScale": 3.611164591532341,
+        "budScale": 2.0264628874978627,
+        "lushScale": 3.611164671851152,
         "recoil": 0.40099999999999997,
         "matrixChanged": true,
-        "rainRadius": 24.92936057373885,
+        "rainRadius": 24.912930116043842,
         "rainFollows": true,
         "snowSizes": 780,
         "weatherApi": true
@@ -2262,11 +2262,11 @@
           "smoke": 0,
           "dogCutouts": 0
         },
-        "budScale": 2.0264629393649773,
-        "lushScale": 3.611164591532341,
+        "budScale": 2.0264628874978627,
+        "lushScale": 3.611164671851152,
         "recoil": 0.40099999999999997,
         "matrixChanged": true,
-        "rainRadius": 24.92936057373885,
+        "rainRadius": 24.912930116043842,
         "rainFollows": true,
         "snowSizes": 780,
         "weatherApi": true
@@ -2740,14 +2740,14 @@
       "detail": {
         "fox": {
           "visible": 3,
-          "leg": 0.8446809112767745,
+          "leg": 0.8445638151426668,
           "head": 0.069999876014019,
           "tail": 0.5599684957605504,
           "body": 0.035999870019218505,
           "arm": 0,
           "actions": [
-            "rest",
-            "walk"
+            "walk",
+            "rest"
           ],
           "finite": true
         },
@@ -2757,7 +2757,7 @@
           "head": 0.06999986367581823,
           "tail": 0.5599652525858345,
           "body": 0.03599629650203884,
-          "arm": 0.2321464788297047,
+          "arm": 0.23214647882971037,
           "actions": [
             "walk",
             "rest"
@@ -2766,14 +2766,14 @@
         },
         "dog": {
           "visible": 2,
-          "leg": 1.0653140711100375,
-          "head": 0.10007325079254165,
+          "leg": 1.0541508994589073,
+          "head": 0.10329810595121056,
           "tail": 1.0399835720387576,
-          "body": 0.03199985664438879,
+          "body": 0.03199972077826491,
           "arm": 0,
           "actions": [
-            "walk",
             "rest",
+            "walk",
             "run"
           ],
           "finite": true
@@ -2792,14 +2792,14 @@
       "detail": {
         "fox": {
           "visible": 3,
-          "leg": 0.8446809112767745,
+          "leg": 0.8445638151426668,
           "head": 0.069999876014019,
           "tail": 0.5599684957605504,
           "body": 0.035999870019218505,
           "arm": 0,
           "actions": [
-            "rest",
-            "walk"
+            "walk",
+            "rest"
           ],
           "finite": true
         },
@@ -2809,7 +2809,7 @@
           "head": 0.06999986367581823,
           "tail": 0.5599652525858345,
           "body": 0.03599629650203884,
-          "arm": 0.2321464788297047,
+          "arm": 0.23214647882971037,
           "actions": [
             "walk",
             "rest"
@@ -2818,14 +2818,14 @@
         },
         "dog": {
           "visible": 2,
-          "leg": 1.0653140711100375,
-          "head": 0.10007325079254165,
+          "leg": 1.0541508994589073,
+          "head": 0.10329810595121056,
           "tail": 1.0399835720387576,
-          "body": 0.03199985664438879,
+          "body": 0.03199972077826491,
           "arm": 0,
           "actions": [
-            "walk",
             "rest",
+            "walk",
             "run"
           ],
           "finite": true
@@ -2957,7 +2957,7 @@
           "squirrel": 4
         },
         "inside": true,
-        "moved": 25,
+        "moved": 22,
         "visible": 38,
         "props": 143
       }
@@ -2986,31 +2986,31 @@
       "detail": [
         {
           "visible": true,
-          "scale": 0.9933295529488895
+          "scale": 0.9926232207186917
         },
         {
           "visible": true,
-          "scale": 1.0052218216724134
+          "scale": 1.0062600424952777
         },
         {
           "visible": true,
-          "scale": 0.9989028064673793
+          "scale": 1.0003991715194915
         },
         {
           "visible": true,
-          "scale": 1.0042768407050495
+          "scale": 1.0029416434576512
         },
         {
           "visible": true,
-          "scale": 0.9950410878888175
+          "scale": 0.9939578220617723
         },
         {
           "visible": true,
-          "scale": 0.9967890325045347
+          "scale": 0.9954794726397866
         },
         {
           "visible": true,
-          "scale": 0.9922625189546689
+          "scale": 0.9920192514918525
         }
       ]
     },
@@ -3046,20 +3046,20 @@
           "cow:3",
           "sheep:1",
           "sheep:3",
-          "chicken:2",
-          "chicken:1",
           "chicken:3",
-          "goose:1",
+          "chicken:1",
+          "chicken:2",
           "goose:2",
+          "goose:1",
           "horse:1",
           "cow:1",
           "sheep:2"
         ],
-        "bounce": 0.0449989999180257,
+        "bounce": 0.044999962167319905,
         "breath": 1.9999948528008404,
         "head": 0.5349999986134454,
-        "tail": 0.5824256118161845,
-        "squash": 0.10094259613667966
+        "tail": 0.6459761745732208,
+        "squash": 0.100930452559161
       }
     },
     {
@@ -3070,9 +3070,9 @@
         "bank": 0.15999993156643488,
         "flap": 2,
         "frames": [
-          "pigeon:3",
-          "wild_goose:2",
           "pigeon:2",
+          "wild_goose:2",
+          "pigeon:3",
           "wild_goose:3",
           "wild_goose:1"
         ]
@@ -3185,9 +3185,9 @@
       "name": "WASD and Shift/Ctrl speeds",
       "passed": true,
       "detail": {
-        "normal": 2.93333333333333,
+        "normal": 2.8599999999999968,
         "run": 5.666666666666664,
-        "slow": 1.2666666666666515
+        "slow": 1.2349999999999852
       }
     },
     {
@@ -3231,7 +3231,7 @@
         "ok": true,
         "bridgeClear": true,
         "x": -36,
-        "z": 46.400000000000034,
+        "z": 46.39999999999998,
         "S": 1.6,
         "left": 0
       }
@@ -3241,8 +3241,8 @@
       "passed": true,
       "detail": {
         "ok": true,
-        "x": -44.80000000000002,
-        "z": 57.60000000000001,
+        "x": -44.80000000000001,
+        "z": 57.60000000000002,
         "S": 1.6,
         "left": 0
       }
@@ -3315,7 +3315,7 @@
     {
       "name": "Night changes smoothly, not instantly",
       "passed": true,
-      "detail": 0.4428941381878264
+      "detail": 0.4511883639059739
     },
     {
       "name": "All farm windows light up",
@@ -3357,14 +3357,14 @@
       "passed": true,
       "detail": {
         "before": [
-          9.599999999999987,
+          9.599999999999994,
           -0.05,
-          75.20000000000003
+          75.20000000000002
         ],
         "after": [
-          9.600000000000016,
+          9.599999999999994,
           -0.05,
-          -68.79999999999997
+          -68.79999999999998
         ],
         "phase": "done",
         "progress": 1,
@@ -3389,20 +3389,20 @@
         "count": 2,
         "visible": 2,
         "moved": [
-          0.7425862445253493,
-          1.0357646935537295
+          0.828432282763378,
+          3.3760465532758293
         ],
         "frames": [
           "rigged"
         ],
         "actions": [
-          "walk",
           "rest",
+          "walk",
           "run"
         ],
         "z": [
-          22.979384315948366,
-          45.181891715921815
+          21.776648285108013,
+          43.62342671338585
         ]
       }
     },
@@ -3497,6 +3497,31 @@
       }
     },
     {
+      "name": "Pop-up book view keeps fog pushed well behind the camera-to-valley viewing zone",
+      "passed": true,
+      "detail": {
+        "camDist": 99.63986857604709,
+        "fogNear": 201.67110194178082,
+        "fogFar": 410.67079541719875,
+        "clearMargin": 102.03123336573373
+      }
+    },
+    {
+      "name": "Mobile audio bridge, gesture unlock, warm music-box label and WAV fallback are valid",
+      "passed": true,
+      "detail": {
+        "music": true,
+        "audioState": "running",
+        "btnText": "♪ 音乐",
+        "bridgeWav": true,
+        "playsInline": true,
+        "fbWav": true,
+        "offMusic": false,
+        "offBridgePaused": true,
+        "offBtnText": "音乐"
+      }
+    },
+    {
       "name": "No browser JavaScript or shader errors",
       "passed": true,
       "detail": []
@@ -3510,10 +3535,10 @@
   "errors": [],
   "failed_requests": [],
   "final": {
-    "fps": 6.269030986924396,
-    "sceneDrawCalls": 161,
-    "postDrawCalls": 162,
-    "triangles": 130189,
+    "fps": 6.176652254478136,
+    "sceneDrawCalls": 406,
+    "postDrawCalls": 407,
+    "triangles": 136493,
     "position": [
       31.99999999999998,
       -0.4168858061864502,
@@ -3521,7 +3546,7 @@
     ],
     "assets": 197,
     "cutouts": 395,
-    "view": 2,
+    "view": 0,
     "night": 0,
     "growth": {
       "grown": 118,
@@ -3537,11 +3562,11 @@
       "flipX": 1,
       "moving": false,
       "running": false,
-      "bounce": 1.2807558421920736e-25,
+      "bounce": 3.6825017110989815e-31,
       "heading": -4.712388651975579,
-      "gait": 339.13357202898425,
-      "motion": 2.1362459920867948e-23,
-      "runBlend": 2.5481319233494913e-18,
+      "gait": 339.36590536231745,
+      "motion": 1.312554901432753e-28,
+      "runBlend": 3.1446446144757477e-22,
       "height": 2.15
     },
     "music": false,
