@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe3c8">
-<title>纸境漫游</title>
+<title>走进一副会呼吸的纸境油画</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23809166' d='M32 4 7 44h15v15h20V44h15Z'/%3E%3C/svg%3E">
 <link rel="modulepreload" href="./vendor/three.module.js">
 <script>window.__earlyBoot={manifest:fetch('./assets/pack_manifest.json').then(r=>r.ok?r.json():null).catch(()=>null),coreResp:fetch('./assets/pack_core.bin').catch(()=>null)};</script>
@@ -14,7 +14,7 @@
 </head>
 <body class="splash-active">
 <canvas id="world" tabindex="0" aria-label="纸境漫游：WASD 或方向键移动，点击地面行走，拖拽环顾"></canvas>
-<header class="masthead"><h1>纸境漫游</h1><p>走进一幅会呼吸的四时油画</p></header>
+<header class="masthead"><h1>纸境漫游</h1><p>走进一副会呼吸的纸境油画</p></header>
 <div class="stamp"><div class="compass">N ↑</div><span id="season">秋境 · 金叶麦田</span><span id="day-label">日光</span><span id="growth-count">贴纸 0 / 0</span></div>
 <div class="hint" id="hint">WASD / 方向键 / 点击行走　·　Shift 奔跑　·　Ctrl 慢走<br>拖拽环顾 · 滚轮远近 · 靠近荒野，贴纸会慢慢长出</div>
 <nav class="toolbar" aria-label="漫游控制"><button id="btn-map" aria-pressed="false"><kbd>Tab</kbd>地图</button><button id="btn-photo"><kbd>P</kbd>拍照</button><button id="btn-night" aria-pressed="false"><kbd>N</kbd>入夜</button><button id="btn-music" aria-pressed="false"><kbd>M</kbd><span>音乐</span></button><button id="btn-view"><kbd>V</kbd><span>立体书</span></button></nav>
@@ -23,7 +23,7 @@
 <button id="pure-exit" type="button">退出纯净模式</button>
 <div id="guide-pill" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="loading" class="veil"><div class="splash-frame"><div></div><div class="splash-title-wrap"><h2>纸境漫游</h2><i class="splash-rule" aria-hidden="true"></i><p class="splash-sub">走进一幅会呼吸的秋日油画</p></div><div class="splash-foot"><div class="splash-loading"><div class="load-rule"><i id="load-progress"></i></div><p id="load-status">正在铺展秋日画布…</p></div><button id="btn-enter" type="button">走进画里</button></div></div></div>
+<div id="loading" class="veil"><div class="splash-frame"><div></div><div class="splash-title-wrap"><h2>纸境漫游</h2><i class="splash-rule" aria-hidden="true"></i><p class="splash-sub">走进一副会呼吸的纸境油画</p></div><div class="splash-foot"><div class="splash-loading"><div class="load-rule"><i id="load-progress"></i></div><p id="load-status">正在铺展秋日画布…</p></div><button id="btn-enter" type="button">走进画里</button></div></div></div>
 <dialog id="map-dialog" class="paper-dialog" aria-labelledby="map-title"><div class="map-head"><h2 id="map-title">山谷手绘图</h2><button id="close-map" aria-label="关闭地图">×</button></div><p class="map-subtitle">点击陆地，去往那里 · <span id="map-current">当前 · 秋境 · 金叶麦田</span></p><div class="map-north">N ↑ 流线四时山谷 · 西北秋野(麦垛农人) · 东北冬雪(雪松柴屋)</div><canvas id="minimap" width="720" height="720" aria-label="可点击传送的俯视地图"></canvas><div class="map-foot"><span>朱红圆点 · 你的位置</span><span>西南 春(12种春花/石桥) · 东南 夏(湖畔牧场/牛羊) · 西北 秋(丰收麦野) · 东北 冬(雪原冰池)</span></div></dialog>
 <dialog id="photo-dialog" class="paper-dialog" aria-labelledby="photo-title"><div class="map-head"><h2 id="photo-title">纸境留影明信片</h2><button id="close-photo" aria-label="关闭明信片">×</button></div><p class="map-subtitle">长按图片即可保存分享</p><img id="postcard-img" alt="纸境漫游明信片"><div class="dialog-actions"><button type="button" class="dialog-btn" id="btn-pure-mode">纯净看画</button><a id="btn-download-card" class="dialog-btn primary" download="zhijing-manyou-postcard.png">下载明信片</a></div></dialog>
 <script type="module">
@@ -1310,7 +1310,7 @@ function capturePostcard(){
  ctx.drawImage(canvas,sx,sy,cw,ch,fx,fy,fw,fh);
  ctx.strokeStyle='#8c836966';ctx.lineWidth=1.5;ctx.strokeRect(fx,fy,fw,fh);
  ctx.fillStyle='#414a3d';ctx.font='400 38px Georgia,"Songti SC",serif';ctx.fillText('纸境漫游',54,1022);
- ctx.fillStyle='#737967';ctx.font='17px Georgia,"Songti SC",serif';ctx.fillText('走进一幅会呼吸的四时油画',54,1058);
+ ctx.fillStyle='#737967';ctx.font='17px Georgia,"Songti SC",serif';ctx.fillText('走进一副会呼吸的纸境油画',54,1058);
  const today=new Date().toISOString().slice(0,10);
  ctx.fillStyle='#565e4e';ctx.font='21px Georgia,"Songti SC",serif';ctx.fillText(`${state.seasonLabel||'秋境 · 金叶麦田'}  ·  ${today}`,54,1112);
  ctx.strokeStyle='#a04a36';ctx.lineWidth=3;ctx.strokeRect(762,1018,82,82);
