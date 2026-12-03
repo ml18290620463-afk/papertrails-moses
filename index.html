@@ -10,6 +10,13 @@
 <script>
 // Consume the core stream immediately, even while the engine is loading/initializing.
 window.__earlyBoot={progress:0,manifest:fetch('./assets/pack_manifest.json').then(r=>r.ok?r.json():null).catch(()=>null)};
+// Lossless, deterministic shoreline/flow data. Unsupported browsers regenerate it.
+window.__earlyBoot.waterBuffer=(async()=>{
+ if(!('DecompressionStream' in window)||new URLSearchParams(location.search).has('rebuildWater'))return null;
+ const res=await fetch('./assets/startup-water-v1.bin.gz',{signal:AbortSignal.timeout(1500)});if(!res.ok)throw new Error('Water cache unavailable');
+ const buffer=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ return buffer.byteLength===1310720?buffer:null;
+})().catch(()=>null);
 window.__earlyBoot.coreBuffer=(async()=>{
  const res=await fetch('./assets/pack_core.bin');if(!res.ok)throw new Error('Core pack unavailable');
  const total=Number(res.headers.get('content-length'));
@@ -254,7 +261,13 @@ const gp=groundGeometry.attributes.position,gn=groundGeometry.attributes.normal,
 for(let i=0;i<gp.count;i++){const gx=gp.getX(i),gz=gp.getZ(i);gp.setY(i,getTerrainHeight(gx,gz));}
 for(let i=0;i<gp.count;i++){const gx=gp.getX(i),gz=gp.getZ(i);nVec.set(getTerrainHeight(gx-nEps,gz)-getTerrainHeight(gx+nEps,gz),2*nEps,getTerrainHeight(gx,gz-nEps)-getTerrainHeight(gx,gz+nEps)).normalize();gn.setXYZ(i,nVec.x,nVec.y,nVec.z);}
 gn.needsUpdate=true;
-const waterBytes=new Uint8Array(512*512*4),waterTemp=new Float32Array(512*512*3);
+// Regenerate this cache when terrain/bridge constants or water algorithms change.
+// ?rebuildWater=1 runs the reference calculation for byte-for-byte verification.
+const cachedWater=await window.__earlyBoot?.waterBuffer;
+const waterBytes=cachedWater?new Uint8Array(cachedWater,0,512*512*4):new Uint8Array(512*512*4);
+let waterTemp;
+if(!cachedWater){
+waterTemp=new Float32Array(512*512*3);
 for(let iz=0;iz<512;iz++)for(let ix=0;ix<512;ix++){
  const wx=(ix/512-.5)*WORLD,wz=(iz/512-.5)*WORLD,idx=iz*512+ix;
  waterTemp[idx*3]=isLake(wx,wz)?1:0;
@@ -286,9 +299,11 @@ for(let iz=0;iz<512;iz++)for(let ix=0;ix<512;ix++){
  waterBytes[o+2]=Math.round((iSum/25)*255);
  waterBytes[o+3]=Math.round((eSum/25)*255);
 }
+}
 const waterDataTex=new THREE.DataTexture(waterBytes,512,512,THREE.RGBAFormat);
 waterDataTex.flipY=true;waterDataTex.wrapS=waterDataTex.wrapT=THREE.RepeatWrapping;waterDataTex.magFilter=waterDataTex.minFilter=THREE.LinearFilter;waterDataTex.needsUpdate=true;
-const flowBytes=new Uint8Array(256*256*4);
+const flowBytes=cachedWater?new Uint8Array(cachedWater,512*512*4,256*256*4):new Uint8Array(256*256*4);
+if(!cachedWater){
 for(let iz=0;iz<256;iz++)for(let ix=0;ix<256;ix++){
  const sx=ix*2,sz=iz*2;
  let gx=0,gz=0,wSum=0;
@@ -308,6 +323,7 @@ for(let iz=0;iz<256;iz++)for(let ix=0;ix<256;ix++){
  flowBytes[o+1]=Math.round((fz/fn*.5+.5)*255);
  flowBytes[o+2]=Math.round(clamp(wSum/45,0,1)*255);
  flowBytes[o+3]=255;
+}
 }
 const waterFlowTex=new THREE.DataTexture(flowBytes,256,256,THREE.RGBAFormat);
 waterFlowTex.flipY=true;waterFlowTex.wrapS=waterFlowTex.wrapT=THREE.RepeatWrapping;waterFlowTex.magFilter=waterFlowTex.minFilter=THREE.LinearFilter;waterFlowTex.needsUpdate=true;
@@ -1388,9 +1404,22 @@ async function openSplashCover(){
   performance.mark('papertrails-scene-built');
   $('load-progress').style.width='90%';$('load-status').textContent='正在点亮秋日光影…';
   await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
-  // Match the actual render targets so precompilation does not create unused variants.
-  try{renderer.setRenderTarget(frameTarget);await renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);await renderer.compileAsync(lensScene,lensCamera);}
-  finally{renderer.setRenderTarget(null);}
+  // compileAsync normally visits hidden seasons too. Warm only this camera's
+  // visible materials, retaining the real scene's lights, fog and environment.
+  // The traversal view does not reparent or clone any world objects.
+  scene.updateMatrixWorld(true);camera.updateMatrixWorld();
+  const bootFrustum=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  const bootObjects=[];
+  scene.traverseVisible(object=>{
+   if(object.material&&object.layers.test(camera.layers)&&(!object.frustumCulled||bootFrustum.intersectsObject(object)))bootObjects.push(object);
+  });
+  const bootView=new THREE.Scene();
+  bootView.traverse=callback=>{callback(bootView);for(const object of bootObjects)callback(object);};
+  bootView.traverseVisible=bootView.traverse;
+  try{
+   renderer.setRenderTarget(frameTarget);await renderer.compileAsync(bootView,camera,scene);
+   renderer.setRenderTarget(null);await renderer.compileAsync(lensScene,lensCamera);
+  }finally{renderer.setRenderTarget(null);}
   splashPrecompiled=true;
  }
  render();performance.mark('papertrails-first-frame');
